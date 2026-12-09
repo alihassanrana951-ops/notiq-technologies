@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Notiq Technologies — one partner for brand, video and ads. Creative design, video editing and paid ads on Google, Meta, TikTok, YouTube and LinkedIn for B2B founders and businesses." />
+<link rel="icon" href="data:," />
+<title>Notiq Technologies — One Partner. Brand + Video + Ads.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#06122b;
+    --navy-2:#0a1a3d;
+    --navy-3:#0e2450;
+    --panel:#0b1e42;
+    --line:rgba(148,184,255,.16);
+    --line-strong:rgba(148,184,255,.28);
+    --ink:#f2f6ff;
+    --muted:#a9bce0;
+    --muted-2:#7e93bd;
+    --green:#2ee66b;
+    --green-ink:#04160a;
+    --green-dim:rgba(46,230,107,.12);
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    margin:0;background:var(--navy);color:var(--ink);
+    font-family:"Manrope",system-ui,-apple-system,sans-serif;
+    font-size:17px;line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--green);color:var(--green-ink)}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(6,18,43,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:28px;min-height:68px}
+  .wordmark{
+    font-family:"Archivo",sans-serif;font-weight:900;font-size:22px;letter-spacing:.02em;
+    text-decoration:none;display:inline-flex;align-items:center;gap:10px;padding:8px 0;min-height:44px;
+  }
+  .wordmark .dot{width:11px;height:11px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px var(--green-dim)}
+  .wordmark small{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:10px;letter-spacing:.28em;color:var(--muted);margin-top:5px}
+  .nav-links{display:flex;gap:4px;margin-left:auto}
+  .nav-links a{
+    text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;
+    padding:10px 13px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px;
+  }
+  .nav-links a:hover{color:var(--ink);background:rgba(148,184,255,.08)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:48px;padding:12px 22px;border-radius:999px;border:1px solid transparent;
+    font-weight:800;font-size:15.5px;text-decoration:none;transition:transform .15s ease,background .15s ease,border-color .15s ease;
+  }
+  .btn-green{background:var(--green);color:var(--green-ink)}
+  .btn-green:hover{background:#55f088}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+  .btn-ghost:hover{border-color:var(--green);color:var(--green)}
+  .nav .btn{min-height:44px;padding:9px 18px;white-space:nowrap}
+  .menu-btn{display:none;margin-left:auto;background:transparent;border:1px solid var(--line-strong);color:var(--ink);border-radius:12px;min-width:44px;min-height:44px;font-size:19px;line-height:1}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding:84px 0 0;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(720px 420px at 85% -10%,rgba(46,230,107,.14),transparent 62%),
+      radial-gradient(900px 560px at -15% 10%,rgba(38,92,220,.28),transparent 60%);
+  }
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center}
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line-strong);border-radius:999px;
+    padding:7px 15px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.08em;color:var(--muted);
+  }
+  .hero-tag i{width:7px;height:7px;border-radius:50%;background:var(--green);display:block}
+  h1{
+    font-family:"Archivo",sans-serif;font-weight:900;letter-spacing:-.02em;
+    font-size:clamp(44px,6.4vw,78px);line-height:1.02;margin:26px 0 0;
+  }
+  h1 .g{color:var(--green)}
+  h1 .thin{color:var(--muted-2)}
+  .hero-sub{color:var(--muted);font-size:19px;max-width:34em;margin:24px 0 0}
+  .hero-sub strong{color:var(--ink)}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .hero-note{margin-top:16px;color:var(--muted-2);font-size:14.5px}
+  .hero-note b{color:var(--green);font-family:"IBM Plex Mono",monospace;font-weight:600}
+
+  /* stack panel */
+  .stack{
+    background:linear-gradient(160deg,var(--navy-3),var(--panel) 55%);
+    border:1px solid var(--line-strong);border-radius:26px;padding:26px;
+    box-shadow:0 30px 70px rgba(0,0,0,.45);
+  }
+  .stack-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px}
+  .stack-head .t{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.22em;color:var(--muted)}
+  .stack-head .n{font-family:"Archivo",sans-serif;font-weight:900;font-size:15px;color:var(--green)}
+  .stack-row{
+    display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+    background:rgba(6,18,43,.55);border:1px solid var(--line);border-radius:14px;
+    color:var(--ink);padding:13px 16px;min-height:54px;margin-bottom:9px;
+    font-weight:700;font-size:15.5px;transition:border-color .15s ease,background .15s ease;
+  }
+  .stack-row:hover,.stack-row.active{border-color:var(--green);background:var(--green-dim)}
+  .stack-row .idx{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted-2);width:24px;flex:none}
+  .stack-row .kind{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;color:var(--muted-2);flex:none}
+  .stack-row.active .kind{color:var(--green)}
+  .stack-detail{
+    border-top:1px dashed var(--line-strong);margin-top:16px;padding-top:16px;
+    color:var(--muted);font-size:15.5px;min-height:74px;
+  }
+  .stack-detail b{color:var(--ink);display:block;font-size:16.5px;margin-bottom:3px}
+  .stack-foot{display:flex;align-items:center;gap:12px;margin-top:6px}
+  .stack-foot .line{flex:1;height:1px;background:var(--line-strong)}
+  .stack-foot .one{font-family:"Archivo",sans-serif;font-weight:900;color:var(--green);font-size:15px;white-space:nowrap}
+
+  .hero-stats{
+    position:relative;display:grid;grid-template-columns:repeat(3,1fr);
+    border-top:1px solid var(--line);margin-top:72px;
+  }
+  .hero-stats div{padding:26px 8px 30px;border-left:1px solid var(--line)}
+  .hero-stats div:first-child{border-left:none;padding-left:0}
+  .hero-stats .num{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(34px,4.5vw,52px);line-height:1}
+  .hero-stats .num span{color:var(--green)}
+  .hero-stats .lab{color:var(--muted);font-size:14.5px;margin-top:7px;max-width:22em}
+
+  /* marquee */
+  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:15px 0;background:rgba(10,26,61,.5)}
+  .marquee-track{display:flex;gap:0;width:max-content;animation:scroll 30s linear infinite}
+  .marquee span{
+    font-family:"Archivo",sans-serif;font-weight:800;font-size:16px;letter-spacing:.14em;color:var(--muted-2);
+    padding:0 26px;white-space:nowrap;display:inline-flex;align-items:center;gap:52px;
+  }
+  .marquee span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);opacity:.75}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------- Sections ---------- */
+  section{padding:96px 0}
+  .sec-head{max-width:760px;margin-bottom:52px}
+  .sec-kicker{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.24em;color:var(--green);text-transform:uppercase}
+  h2{font-family:"Archivo",sans-serif;font-weight:900;letter-spacing:-.015em;font-size:clamp(32px,4.4vw,50px);line-height:1.08;margin:14px 0 0}
+  .sec-head p{color:var(--muted);font-size:18px;margin:16px 0 0}
+
+  /* services */
+  .svc-feature{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .svc-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:32px;
+    transition:border-color .15s ease;
+  }
+  .svc-card:hover{border-color:var(--line-strong)}
+  .svc-icon{
+    width:52px;height:52px;border-radius:15px;background:var(--green-dim);border:1px solid rgba(46,230,107,.3);
+    display:grid;place-items:center;margin-bottom:20px;
+  }
+  .svc-icon svg{width:26px;height:26px;stroke:var(--green);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .svc-card h3{font-family:"Archivo",sans-serif;font-weight:800;font-size:24px;margin:0 0 8px}
+  .svc-card p{color:var(--muted);margin:0;font-size:16px}
+  .svc-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .svc-tags li{
+    list-style:none;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);
+    border:1px solid var(--line-strong);border-radius:999px;padding:5px 12px;
+  }
+  .svc-tags{padding:0}
+  .ads-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px;margin:52px 0 20px}
+  .ads-head h3{font-family:"Archivo",sans-serif;font-weight:800;font-size:24px;margin:0}
+  .ads-head p{color:var(--muted-2);margin:0;font-size:15.5px}
+  .ads-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .ad-card{
+    background:rgba(11,30,66,.55);border:1px solid var(--line);border-radius:16px;padding:22px 18px;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .ad-card:hover{border-color:rgba(46,230,107,.5);background:var(--green-dim)}
+  .ad-card .plat{font-family:"Archivo",sans-serif;font-weight:800;font-size:18px;line-height:1.2}
+  .ad-card .plat em{color:var(--green);font-style:normal}
+  .ad-card p{color:var(--muted);font-size:14px;line-height:1.55;margin:9px 0 0}
+  .highlight-band{
+    margin-top:18px;border-radius:var(--radius);padding:36px;
+    background:linear-gradient(120deg,rgba(46,230,107,.16),rgba(46,230,107,.04) 60%),var(--panel);
+    border:1px solid rgba(46,230,107,.45);
+    display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:center;
+  }
+  .highlight-band .tag{
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.22em;color:var(--green);
+    border:1px solid rgba(46,230,107,.5);border-radius:999px;padding:5px 13px;display:inline-block;
+  }
+  .highlight-band h3{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(25px,3.2vw,34px);line-height:1.15;margin:16px 0 10px}
+  .highlight-band p{color:var(--muted);margin:0;font-size:16.5px;max-width:36em}
+  .highlight-band .side{text-align:right}
+  .highlight-band .side .big{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(30px,4vw,44px);line-height:1.05}
+  .highlight-band .side .big span{color:var(--green)}
+  .highlight-band .side p{margin:10px 0 0 auto;font-size:15px}
+
+  /* why one partner */
+  .why{background:linear-gradient(180deg,rgba(10,26,61,.65),rgba(6,18,43,0));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .compare-col{border:1px solid var(--line);border-radius:var(--radius);padding:34px;background:rgba(6,18,43,.5)}
+  .compare-col.win{border-color:rgba(46,230,107,.55);background:linear-gradient(165deg,rgba(46,230,107,.1),rgba(6,18,43,.4) 55%)}
+  .compare-col h3{font-family:"Archivo",sans-serif;font-weight:800;font-size:22px;margin:0 0 4px}
+  .compare-col .sub{color:var(--muted-2);font-size:14.5px;margin:0 0 24px}
+  .compare-col.win .sub{color:var(--green)}
+  .compare-col ul{list-style:none;margin:0;padding:0;display:grid;gap:15px}
+  .compare-col li{display:flex;gap:13px;color:var(--muted);font-size:16px;align-items:flex-start}
+  .compare-col li b{color:var(--ink)}
+  .mark{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:1px}
+  .mark.x{background:rgba(255,110,110,.13);color:#ff9a9a;border:1px solid rgba(255,110,110,.35)}
+  .mark.ok{background:var(--green-dim);color:var(--green);border:1px solid rgba(46,230,107,.45)}
+
+  /* process */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative}
+  .step{border-top:2px solid var(--line-strong);padding-top:28px;position:relative}
+  .step::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--green)}
+  .step .no{font-family:"IBM Plex Mono",monospace;color:var(--green);font-size:13px;letter-spacing:.2em}
+  .step h3{font-family:"Archivo",sans-serif;font-weight:900;font-size:30px;margin:10px 0 10px}
+  .step p{color:var(--muted);margin:0;font-size:16px}
+  .step ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:9px}
+  .step li{color:var(--muted);font-size:15px;padding-left:22px;position:relative}
+  .step li::before{content:"→";position:absolute;left:0;color:var(--green);font-weight:800}
+  .process-note{
+    margin-top:44px;border:1px dashed var(--line-strong);border-radius:16px;padding:22px 26px;
+    display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;color:var(--muted);font-size:16px;
+  }
+  .process-note b{color:var(--ink)}
+  .process-note .mono{color:var(--green);font-size:14px}
+
+  /* founder */
+  .founder{background:linear-gradient(180deg,rgba(10,26,61,.65),rgba(6,18,43,0));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .founder-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+  .founder-card{
+    background:linear-gradient(160deg,var(--navy-3),var(--panel) 60%);
+    border:1px solid var(--line-strong);border-radius:26px;padding:34px;position:sticky;top:96px;
+  }
+  .monogram{
+    width:86px;height:86px;border-radius:24px;background:var(--green);color:var(--green-ink);
+    font-family:"Archivo",sans-serif;font-weight:900;font-size:34px;display:grid;place-items:center;letter-spacing:-.02em;
+  }
+  .founder-card h3{font-family:"Archivo",sans-serif;font-weight:900;font-size:30px;margin:22px 0 4px}
+  .founder-card .role{color:var(--green);font-weight:700;font-size:15.5px}
+  .founder-card .loc{color:var(--muted-2);font-size:14.5px;margin-top:2px}
+  .founder-card blockquote{
+    margin:24px 0 0;padding:20px 0 0;border-top:1px solid var(--line);
+    color:var(--muted);font-size:16.5px;line-height:1.65;
+  }
+  .founder-card blockquote b{color:var(--ink)}
+  .timeline{list-style:none;margin:8px 0 0;padding:0}
+  .timeline li{display:grid;grid-template-columns:150px 1fr;gap:26px;padding:24px 0;border-bottom:1px solid var(--line)}
+  .timeline li:first-child{padding-top:6px}
+  .timeline .when{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--green);letter-spacing:.06em;padding-top:4px}
+  .timeline h4{font-family:"Archivo",sans-serif;font-weight:800;font-size:19px;margin:0 0 5px}
+  .timeline p{color:var(--muted);margin:0;font-size:15.5px}
+  .founder-lead{color:var(--muted);font-size:18px;margin:0 0 10px}
+  .founder-lead b{color:var(--ink)}
+
+  /* packages */
+  .packs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+  .pack{
+    border:1px solid var(--line);border-radius:var(--radius);padding:34px;background:rgba(11,30,66,.5);
+    display:flex;flex-direction:column;
+  }
+  .pack.featured{border-color:var(--green);background:linear-gradient(170deg,rgba(46,230,107,.13),rgba(11,30,66,.6) 55%)}
+  .pack .tier{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.22em;color:var(--muted-2);text-transform:uppercase}
+  .pack.featured .tier{color:var(--green)}
+  .pack h3{font-family:"Archivo",sans-serif;font-weight:900;font-size:26px;line-height:1.15;margin:14px 0 10px}
+  .pack>p{color:var(--muted);font-size:15.5px;margin:0}
+  .pack ul{list-style:none;padding:0;margin:24px 0 30px;display:grid;gap:12px}
+  .pack li{display:flex;gap:11px;color:var(--muted);font-size:15.5px;align-items:flex-start}
+  .pack li::before{content:"✓";color:var(--green);font-weight:900;flex:none}
+  .pack .btn{margin-top:auto;width:100%}
+  .pack .who{font-size:13.5px;color:var(--muted-2);margin:0 0 14px}
+  .packs-note{text-align:center;color:var(--muted-2);font-size:15px;margin-top:30px}
+  .packs-note b{color:var(--green);font-family:"IBM Plex Mono",monospace;font-weight:600}
+
+  /* faq */
+  .faq-list{max-width:840px}
+  details{border-bottom:1px solid var(--line)}
+  details:first-child{border-top:1px solid var(--line)}
+  summary{
+    list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;gap:16px;
+    padding:18px 4px;font-family:"Archivo",sans-serif;font-weight:700;font-size:18px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary .plus{margin-left:auto;flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;color:var(--green);font-size:18px;transition:transform .2s ease}
+  details[open] summary .plus{transform:rotate(45deg)}
+  details .a{color:var(--muted);padding:0 4px 24px;max-width:44em;font-size:16px}
+  details .a b{color:var(--ink)}
+
+  /* contact */
+  .contact{padding-top:20px}
+  .contact-box{
+    position:relative;overflow:hidden;border-radius:30px;padding:64px 56px;
+    background:linear-gradient(130deg,var(--navy-3),var(--panel) 60%);
+    border:1px solid var(--line-strong);
+  }
+  .contact-box::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(560px 340px at 92% 0%,rgba(46,230,107,.2),transparent 62%);
+  }
+  .contact-box>*{position:relative}
+  .contact-box h2{max-width:14em}
+  .contact-box h2 span{color:var(--green)}
+  .contact-box p{color:var(--muted);font-size:18px;max-width:38em;margin:18px 0 0}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px;align-items:center}
+  .copy-chip{
+    display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:10px 12px 10px 20px;
+    border:1px dashed rgba(46,230,107,.55);border-radius:999px;background:rgba(6,18,43,.55);color:var(--muted);font-size:15px;
+  }
+  .copy-chip b{color:var(--green);font-family:"IBM Plex Mono",monospace;letter-spacing:.1em}
+  .copy-chip button{
+    background:var(--green);color:var(--green-ink);border:none;border-radius:999px;
+    min-height:36px;padding:7px 16px;font-weight:800;font-size:14px;
+  }
+  .contact-meta{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line);color:var(--muted-2);font-size:15px}
+  .contact-meta a{color:var(--ink);font-weight:700;text-decoration:none;padding:6px 0;display:inline-block}
+  .contact-meta a:hover{color:var(--green)}
+
+  footer{border-top:1px solid var(--line);padding:38px 0 calc(38px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .foot{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between;color:var(--muted-2);font-size:14.5px}
+  .foot nav{display:flex;flex-wrap:wrap;gap:4px}
+  .foot nav a{text-decoration:none;color:var(--muted);padding:10px 12px;min-height:40px;display:inline-flex;align-items:center}
+  .foot nav a:hover{color:var(--green)}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1020px){
+    .ads-grid{grid-template-columns:repeat(3,1fr)}
+    .hero-grid{grid-template-columns:1fr;gap:48px}
+    .founder-grid{grid-template-columns:1fr;gap:40px}
+    .founder-card{position:static}
+  }
+  @media (max-width:860px){
+    .nav-links{
+      display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:2px;
+      background:rgba(6,18,43,.98);border-bottom:1px solid var(--line);padding:12px 20px 18px;margin:0;
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{padding:13px 12px;font-size:16.5px}
+    .menu-btn{display:grid;place-items:center}
+    .nav .btn{display:none}
+    section{padding:68px 0}
+    .hero{padding-top:52px}
+    .svc-feature,.compare,.steps,.packs,.highlight-band{grid-template-columns:1fr}
+    .highlight-band .side{text-align:left}
+    .highlight-band .side p{margin-left:0}
+    .contact-box{padding:44px 28px}
+    .timeline li{grid-template-columns:1fr;gap:6px}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    .ads-grid{grid-template-columns:1fr 1fr}
+    .hero-stats{grid-template-columns:1fr 1fr 1fr;margin-top:52px}
+    .hero-stats div{padding:20px 6px 24px}
+    .hero-stats .lab{font-size:12.5px}
+    .hero-ctas .btn{width:100%}
+    .stack{padding:20px}
+    .svc-card,.compare-col,.pack{padding:26px}
+    .highlight-band{padding:28px 24px}
+    .copy-chip{width:100%;justify-content:space-between}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="#top" aria-label="Notiq Technologies — home"><span class="dot" aria-hidden="true"></span>NOTIQ<small>TECHNOLOGIES</small></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#why">Why One Partner</a>
+      <a href="#process">Process</a>
+      <a href="#founder">Founder</a>
+      <a href="#packages">Packages</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-green" href="mailto:alihassanrana951@gmail.com?subject=Free%20Brand%20%2B%20Ads%20Audit%20—%20Notiq%20Technologies">Free Audit</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-tag"><i aria-hidden="true"></i>FOR B2B FOUNDERS &amp; GROWING BUSINESSES</span>
+          <h1>One Partner.<br><span class="g">Brand + Video</span><br><span class="thin">+ Ads.</span></h1>
+          <p class="hero-sub">Most founders don't have a product problem — they have a <strong>looking-average-online problem</strong>. Notiq Technologies fixes that with creative design, video editing and paid ads across five platforms, run by <strong>one partner who owns the whole stack</strong> — not four or five freelancers who never talk to each other.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-green" href="mailto:alihassanrana951@gmail.com?subject=Free%20Brand%20%2B%20Ads%20Audit%20—%20Notiq%20Technologies&amp;body=Hi%20Ali%2C%0A%0AI%27d%20like%20a%20free%20Brand%20%2B%20Ads%20Audit.%0A%0AMy%20business%3A%20%0AWebsite%20%2F%20LinkedIn%3A%20%0AWhat%20I%20want%20to%20grow%3A%20">Get a Free Brand + Ads Audit</a>
+            <a class="btn btn-ghost" href="#services">See the services ↓</a>
+          </div>
+          <p class="hero-note">Or DM <b>"GROW"</b> on LinkedIn and the audit comes to you.</p>
+        </div>
+
+        <div class="stack" aria-label="The Notiq growth stack">
+          <div class="stack-head"><span class="t">THE GROWTH STACK</span><span class="n">7 services</span></div>
+          <div id="stackRows"></div>
+          <div class="stack-detail" id="stackDetail" aria-live="polite"></div>
+          <div class="stack-foot"><span class="line"></span><span class="one">= 1 partner</span><span class="line"></span></div>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div><div class="num">7</div><div class="lab">services under one roof — design, video &amp; ads</div></div>
+        <div><div class="num">5</div><div class="lab">ad platforms: Google, Meta, TikTok, YouTube, LinkedIn</div></div>
+        <div><div class="num">1<span>.</span></div><div class="lab">partner accountable for the full result</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">Services</span>
+        <h2>Everything your brand needs to look premium — and get clients.</h2>
+        <p>Creative that earns attention, video that holds it, and ads that turn it into enquiries. Built for B2B founders first, and open to businesses and project clients who want the same standard.</p>
+      </div>
+
+      <div class="svc-feature">
+        <article class="svc-card reveal">
+          <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
+          <h3>Creative Design</h3>
+          <p>Brand identities and campaign creative that make a strong business look like one. Design built to sell, not just to decorate — every asset made with the ad, the feed and the client in mind.</p>
+          <ul class="svc-tags"><li>Brand identity</li><li>Social creatives</li><li>Ad creative</li><li>LinkedIn banners</li></ul>
+        </article>
+        <article class="svc-card reveal">
+          <div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10.5l5-3v9l-5-3"/></svg></div>
+          <h3>Video Editing</h3>
+          <p>Founder videos, reels and ad edits cut for retention — strong first three seconds, clean captions, pacing that keeps people watching until the call to action.</p>
+          <ul class="svc-tags"><li>Reels &amp; shorts</li><li>Founder videos</li><li>Video ads</li><li>Captions &amp; hooks</li></ul>
+        </article>
+      </div>
+
+      <div class="ads-head reveal">
+        <h3>Paid Ads — five platforms, one strategy</h3>
+        <p>End to end: audience, creative, launch, optimisation, reporting.</p>
+      </div>
+      <div class="ads-grid">
+        <article class="ad-card reveal"><div class="plat">Google <em>Ads</em></div><p>Catch people already searching for what you sell — high intent, measured to the click.</p></article>
+        <article class="ad-card reveal"><div class="plat">Meta <em>Ads</em></div><p>Facebook &amp; Instagram campaigns with creative made in-house, so testing never waits on a designer.</p></article>
+        <article class="ad-card reveal"><div class="plat">TikTok <em>Ads</em></div><p>Native-feeling video ads built for the feed people actually scroll, not repurposed leftovers.</p></article>
+        <article class="ad-card reveal"><div class="plat">YouTube <em>Ads</em></div><p>Video placements where buyers research — your story in front of the right audience.</p></article>
+        <article class="ad-card reveal"><div class="plat">LinkedIn <em>Ads</em></div><p>Reach founders and decision-makers by role, industry and company — B2B precision.</p></article>
+      </div>
+
+      <div class="highlight-band reveal">
+        <div>
+          <span class="tag">HIGHLIGHTED SERVICE</span>
+          <h3>LinkedIn Personal Branding &amp; Profile Optimisation</h3>
+          <p>Your profile is your first sales meeting. We rebuild it end to end — headline, banner, About, featured section — so it reads like the obvious choice in your market, then keep it visible with content that sounds like you.</p>
+        </div>
+        <div class="side">
+          <div class="big">Look like<br>the <span>obvious<br>choice.</span></div>
+          <p>Start with the free audit — see exactly what your profile is costing you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY ONE PARTNER -->
+  <section id="why" class="why">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">Why One Partner</span>
+        <h2>Four freelancers. Four opinions. Zero ownership.</h2>
+        <p>The usual setup splits your growth across people who never meet. The designer doesn't know the ad angle. The ads manager blames the creative. Nobody owns the result. Notiq is built the opposite way.</p>
+      </div>
+      <div class="compare">
+        <div class="compare-col reveal">
+          <h3>The freelancer patchwork</h3>
+          <p class="sub">4–5 separate hires</p>
+          <ul>
+            <li><span class="mark x">✕</span><span><b>Briefing on repeat</b> — you explain your business again to every new person.</span></li>
+            <li><span class="mark x">✕</span><span><b>Creative and ads disconnected</b> — the design wasn't made for the campaign it's running in.</span></li>
+            <li><span class="mark x">✕</span><span><b>Waiting games</b> — the ad is ready, the video isn't; the launch slips another week.</span></li>
+            <li><span class="mark x">✕</span><span><b>Blame, not answers</b> — when results dip, everyone points at someone else's piece.</span></li>
+          </ul>
+        </div>
+        <div class="compare-col win reveal">
+          <h3>Notiq Technologies</h3>
+          <p class="sub">1 partner, whole stack</p>
+          <ul>
+            <li><span class="mark ok">✓</span><span><b>One brief, one standard</b> — brand, video and ads designed as a single system.</span></li>
+            <li><span class="mark ok">✓</span><span><b>Creative built for the campaign</b> — the person designing it is the person running it.</span></li>
+            <li><span class="mark ok">✓</span><span><b>Faster testing</b> — new angle, new creative, live the same week. No hand-offs.</span></li>
+            <li><span class="mark ok">✓</span><span><b>One accountable partner</b> — every rupee tracked, every result reported plainly.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">Process</span>
+        <h2>Audit. Build. Grow.</h2>
+        <p>No overnight miracles, no vague retainers. A clear sequence, measured at every step.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <span class="no">STEP 01</span>
+          <h3>Audit</h3>
+          <p>We start with where you actually stand — your brand, your market, your competitors — and where the leaks are.</p>
+          <ul>
+            <li>Brand &amp; profile review</li>
+            <li>Competitor scan</li>
+            <li>Ads &amp; funnel check</li>
+          </ul>
+        </div>
+        <div class="step reveal">
+          <span class="no">STEP 02</span>
+          <h3>Build</h3>
+          <p>Profile, creative and campaigns rebuilt to one premium standard, so every touchpoint tells the same story.</p>
+          <ul>
+            <li>Identity &amp; profile rebuild</li>
+            <li>Creative &amp; video production</li>
+            <li>Campaign setup, end to end</li>
+          </ul>
+        </div>
+        <div class="step reveal">
+          <span class="no">STEP 03</span>
+          <h3>Grow</h3>
+          <p>Test, measure, scale what works and cut what doesn't. Decisions from numbers, not opinions.</p>
+          <ul>
+            <li>Weekly testing cycles</li>
+            <li>Plain-language reporting</li>
+            <li>Scale winners, kill losers</li>
+          </ul>
+        </div>
+      </div>
+      <div class="process-note reveal">
+        <span class="mono">THE RULE</span>
+        <span><b>Every rupee tracked.</b> You always know what was spent, what it brought back, and what happens next.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER -->
+  <section id="founder" class="founder">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">About the Founder</span>
+        <h2>Planning taught systems.<br>Marketing taught growth.</h2>
+      </div>
+      <div class="founder-grid">
+        <div class="founder-card reveal">
+          <div class="monogram" aria-hidden="true">AH</div>
+          <h3>Ali Hassan</h3>
+          <div class="role">Founder, Notiq Technologies</div>
+          <div class="loc">Lahore, Pakistan</div>
+          <blockquote>"Most founders I meet have the same problem: <b>their work is strong, but online they look average</b> — so clients choose someone else. I built Notiq to fix exactly that, with one partner across brand, video and ads."</blockquote>
+        </div>
+        <div class="reveal">
+          <p class="founder-lead">Ali's path into marketing is not the usual one. He trained as a <b>city planner</b> — studying how systems, people and movement fit together — then spent years in research and planning before moving into digital marketing in <b>2022</b>. That systems thinking is now the backbone of how Notiq works: audit first, build deliberately, measure everything.</p>
+          <ul class="timeline">
+            <li>
+              <span class="when">UET LAHORE</span>
+              <div><h4>BS (Hons.) City &amp; Regional Planning</h4><p>Graduate of the University of Engineering &amp; Technology, Lahore — trained in how cities, systems and people connect.</p></div>
+            </li>
+            <li>
+              <span class="when">EARLY CAREER</span>
+              <div><h4>The Urban Unit · NESPAK</h4><p>Research and urban planning roles — large-scale projects, data, and stakeholder reporting.</p></div>
+            </li>
+            <li>
+              <span class="when">SINCE 2022</span>
+              <div><h4>Appsters Studios · IRG Global · Zameen.com</h4><p>Digital marketing across a software studio, an international group, and Pakistan's largest property portal — campaigns, creative, ads and reporting.</p></div>
+            </li>
+            <li>
+              <span class="when">NOW</span>
+              <div><h4>Founder, Notiq Technologies</h4><p>One partner for the whole growth stack — helping B2B founders and businesses look premium and get clients.</p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section id="packages">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">Packages</span>
+        <h2>Three ways to work together.</h2>
+        <p>Pick the level of support that fits where your business is. Pricing is scoped to your goals — DM for details.</p>
+      </div>
+      <div class="packs">
+        <article class="pack reveal">
+          <span class="tier">Tier 01</span>
+          <h3>1:1 Strategy Session</h3>
+          <p class="who">For founders who want direction before committing.</p>
+          <p>A focused working session on your brand, profile and ads — leave with a clear, prioritised plan.</p>
+          <ul>
+            <li>Brand + Ads Audit walkthrough</li>
+            <li>Profile &amp; positioning review</li>
+            <li>Prioritised action plan</li>
+          </ul>
+          <a class="btn btn-ghost" href="mailto:alihassanrana951@gmail.com?subject=1%3A1%20Strategy%20Session%20—%20Notiq%20Technologies">DM for details</a>
+        </article>
+        <article class="pack featured reveal">
+          <span class="tier">Tier 02 · Most complete</span>
+          <h3>Full Growth Partner</h3>
+          <p class="who">For B2B founders who want the whole stack handled.</p>
+          <p>Brand, video and ads under one partner — the full system, run for you end to end.</p>
+          <ul>
+            <li>Creative design &amp; video editing</li>
+            <li>Ads across all five platforms</li>
+            <li>LinkedIn personal branding</li>
+            <li>Weekly reporting, every rupee tracked</li>
+          </ul>
+          <a class="btn btn-green" href="mailto:alihassanrana951@gmail.com?subject=Full%20Growth%20Partner%20—%20Notiq%20Technologies">DM for details</a>
+        </article>
+        <article class="pack reveal">
+          <span class="tier">Tier 03</span>
+          <h3>Ads + Creative Retainer</h3>
+          <p class="who">For businesses and project clients with campaigns to run.</p>
+          <p>Ongoing ad management with the creative made in-house, so campaigns never wait on design.</p>
+          <ul>
+            <li>Campaign management &amp; optimisation</li>
+            <li>Ad creative &amp; video edits included</li>
+            <li>Testing cycles &amp; plain reporting</li>
+          </ul>
+          <a class="btn btn-ghost" href="mailto:alihassanrana951@gmail.com?subject=Ads%20%2B%20Creative%20Retainer%20—%20Notiq%20Technologies">DM for details</a>
+        </article>
+      </div>
+      <p class="packs-note">Not sure which fits? DM <b>"GROW"</b> on LinkedIn — start with the free audit and we'll tell you honestly.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">FAQ</span>
+        <h2>Straight answers.</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details>
+          <summary>Who is Notiq Technologies for?<span class="plus" aria-hidden="true">+</span></summary>
+          <div class="a"><b>B2B founders first</b> — people whose work is strong but whose online presence undersells it. Businesses and B2C project clients are welcome too, especially for ads and creative work.</div>
+        </details>
+        <details>
+          <summary>What exactly does "one partner" mean?<span class="plus" aria-hidden="true">+</span></summary>
+          <div class="a">Instead of hiring a designer, a video editor and separate ads managers, you work with <b>one partner across all seven services</b> — creative design, video editing, and ads on Google, Meta, TikTok, YouTube and LinkedIn. One brief, one standard, one person accountable.</div>
+        </details>
+        <details>
+          <summary>What is the free Brand + Ads Audit?<span class="plus" aria-hidden="true">+</span></summary>
+          <div class="a">A review of your brand, LinkedIn profile and current advertising — what looks premium, what looks average, and what's likely costing you clients. DM <b>"GROW"</b> on LinkedIn or email us, and we'll send it over. No obligation attached.</div>
+        </details>
+        <details>
+          <summary>Do you only work with clients in Pakistan?<span class="plus" aria-hidden="true">+</span></summary>
+          <div class="a">Notiq is based in <b>Lahore, Pakistan</b> and works remotely — founders and businesses anywhere can be served, since design, video and ads are all delivered online.</div>
+        </details>
+        <details>
+          <summary>How is pricing decided?<span class="plus" aria-hidden="true">+</span></summary>
+          <div class="a">By scope: which services, which platforms, and how much support you need. That's why packages say <b>"DM for details"</b> — after the free audit, you'll get a clear quote for exactly what your business needs, nothing padded.</div>
+        </details>
+        <details>
+          <summary>Who is this not for?<span class="plus" aria-hidden="true">+</span></summary>
+          <div class="a">Anyone looking for <b>overnight miracles or the cheapest option</b>. Growth here is systematic — audit, build, test, scale — and every rupee is tracked so you can see it working.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <span class="sec-kicker">Start here</span>
+        <h2>Your work is strong.<br>Make it <span>look</span> that way.</h2>
+        <p>Get a free Brand + Ads Audit — a clear-eyed look at your brand, profile and advertising, and what to fix first. One message is all it takes.</p>
+        <div class="contact-actions">
+          <a class="btn btn-green" href="mailto:alihassanrana951@gmail.com?subject=Free%20Brand%20%2B%20Ads%20Audit%20—%20Notiq%20Technologies&amp;body=Hi%20Ali%2C%0A%0AI%27d%20like%20a%20free%20Brand%20%2B%20Ads%20Audit.%0A%0AMy%20business%3A%20%0AWebsite%20%2F%20LinkedIn%3A%20%0AWhat%20I%20want%20to%20grow%3A%20">Get a Free Brand + Ads Audit</a>
+          <span class="copy-chip">DM <b>"GROW"</b> on LinkedIn
+            <button type="button" id="copyGrow">Copy</button>
+          </span>
+        </div>
+        <div class="contact-meta">
+          <span>Email<br><a href="mailto:alihassanrana951@gmail.com">alihassanrana951@gmail.com</a></span>
+          <span>Based in<br><a href="#founder">Lahore, Pakistan</a></span>
+          <span>Founder<br><a href="#founder">Ali Hassan</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="wordmark" href="#top" style="font-size:18px"><span class="dot" aria-hidden="true"></span>NOTIQ<small>TECHNOLOGIES</small></a>
+    <nav aria-label="Footer">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#packages">Packages</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <span>One Partner. Brand + Video + Ads. · Lahore, Pakistan</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Mobile menu */
+  var menuBtn = document.getElementById('menuBtn');
+  var navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.textContent = open ? '✕' : '☰';
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+      menuBtn.textContent = '☰';
+    }
+  });
+
+  /* Growth stack — interactive service explorer */
+  var services = [
+    {name:'Creative Design', kind:'BRAND', detail:'Brand identities, social creatives and ad design that make a strong business look like one.'},
+    {name:'Video Editing', kind:'VIDEO', detail:'Reels, founder videos and video ads cut for retention — hook first, call to action last.'},
+    {name:'Google Ads', kind:'ADS', detail:'High-intent search campaigns that catch buyers at the moment they are looking.'},
+    {name:'Meta Ads', kind:'ADS', detail:'Facebook & Instagram campaigns with creative made in-house, so testing never waits.'},
+    {name:'TikTok Ads', kind:'ADS', detail:'Native-feeling video ads built for the feed people actually scroll.'},
+    {name:'YouTube Ads', kind:'ADS', detail:'Your story placed where buyers research before they decide.'},
+    {name:'LinkedIn Ads', kind:'ADS', detail:'B2B precision — reach founders and decision-makers by role and industry.'}
+  ];
+  var rowsEl = document.getElementById('stackRows');
+  var detailEl = document.getElementById('stackDetail');
+  var rowBtns = [];
+
+  function selectService(i){
+    rowBtns.forEach(function(b, j){ b.classList.toggle('active', i === j); });
+    detailEl.innerHTML = '';
+    var b = document.createElement('b');
+    b.textContent = services[i].name;
+    detailEl.appendChild(b);
+    detailEl.appendChild(document.createTextNode(services[i].detail));
+  }
+  services.forEach(function(s, i){
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'stack-row';
+    btn.setAttribute('aria-label', 'About ' + s.name);
+    var idx = document.createElement('span'); idx.className = 'idx';
+    idx.textContent = '0' + (i + 1);
+    var nm = document.createElement('span'); nm.textContent = s.name;
+    var kind = document.createElement('span'); kind.className = 'kind'; kind.textContent = s.kind;
+    btn.appendChild(idx); btn.appendChild(nm); btn.appendChild(kind);
+    btn.addEventListener('click', function(){ selectService(i); });
+    btn.addEventListener('mouseenter', function(){ selectService(i); });
+    rowsEl.appendChild(btn);
+    rowBtns.push(btn);
+  });
+  selectService(0);
+
+  /* Marquee (duplicated for a seamless loop) */
+  var words = ['CREATIVE DESIGN','VIDEO EDITING','GOOGLE ADS','META ADS','TIKTOK ADS','YOUTUBE ADS','LINKEDIN ADS','PERSONAL BRANDING'];
+  var track = document.getElementById('marqueeTrack');
+  for(var r = 0; r < 2; r++){
+    words.forEach(function(w){
+      var s = document.createElement('span');
+      s.textContent = w;
+      track.appendChild(s);
+    });
+  }
+
+  /* Copy "GROW" */
+  var copyBtn = document.getElementById('copyGrow');
+  copyBtn.addEventListener('click', function(){
+    function done(){
+      copyBtn.textContent = 'Copied ✓';
+      setTimeout(function(){ copyBtn.textContent = 'Copy'; }, 2000);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText('GROW').then(done).catch(done);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = 'GROW';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+
+  /* Reveal on scroll */
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, {threshold: 0.12});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
