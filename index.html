@@ -156,24 +156,11 @@
     font-size:clamp(42px,8.5vw,108px);line-height:.98;margin:26px 0 0;max-width:12em;
   }
   .page-hero h1 .lime{color:var(--lime)}
-  .page-hero h1 .outline{color:transparent;-webkit-text-stroke:2px var(--ink)}
   .page-hero .lede{color:var(--muted);font-size:clamp(17px,2.2vw,20px);max-width:38em;margin:28px 0 0}
   .page-hero .lede strong{color:var(--ink)}
 
   /* ============ Home hero ============ */
   .hero{position:relative;overflow:hidden;padding:clamp(40px,6vw,76px) 0 0}
-  .hero::before{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:
-      linear-gradient(rgba(169,196,235,.055) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(169,196,235,.055) 1px,transparent 1px);
-    background-size:88px 88px;
-    -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);
-            mask-image:linear-gradient(180deg,#000 55%,transparent 100%);
-  }
-  .hero-mark{
-    position:absolute;right:-70px;top:40px;width:min(480px,58vw);opacity:.14;pointer-events:none;
-  }
   .hero-inner{position:relative}
   .hero-meta{
     display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;
@@ -182,15 +169,14 @@
   }
   .hero-meta .live{display:inline-flex;align-items:center;gap:9px;color:var(--ink)}
   .hero-meta .live i{width:8px;height:8px;border-radius:50%;background:var(--lime);display:block;box-shadow:0 0 0 5px rgba(180,242,36,.16)}
-  .hero-meta .right{margin-left:auto;color:var(--muted-2)}
   h1.hero-title{
     font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.04em;
     font-size:clamp(54px,11.5vw,158px);line-height:.94;margin:clamp(28px,4vw,48px) 0 0;
   }
   h1.hero-title .row{display:block}
   h1.hero-title .lime{color:var(--lime)}
-  h1.hero-title .outline{color:transparent;-webkit-text-stroke:2.5px var(--ink)}
-  h1.hero-title .plus{color:var(--lime);-webkit-text-stroke:0}
+  h1.hero-title .solid{color:var(--ink)}
+  h1.hero-title .plus{color:var(--lime)}
   .hero-bottom{
     display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
     gap:clamp(28px,5vw,72px);align-items:end;margin-top:clamp(34px,5vw,58px);
@@ -314,7 +300,7 @@
   .step{border-top:2px solid var(--dark-ink);padding-top:26px;position:relative}
   .step .no{
     font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.04em;
-    font-size:clamp(64px,8vw,104px);line-height:.9;color:transparent;-webkit-text-stroke:2px var(--dark-ink);
+    font-size:clamp(64px,8vw,104px);line-height:.9;color:#6da300;
   }
   .step h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.025em;font-size:clamp(28px,3.4vw,40px);margin:16px 0 10px}
   .step p{color:var(--dark-muted);margin:0;font-size:16px}
@@ -346,7 +332,7 @@
   /* CTA band */
   .cta-band{padding:clamp(64px,9vw,110px) 0}
   .cta-band h2{max-width:13em}
-  .cta-band h2 .outline{color:transparent;-webkit-text-stroke:2px var(--lime-ink)}
+  .cta-band h2 .solid{background:#fff;border-radius:.16em;padding:0 .16em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
   .cta-band p{font-size:clamp(17px,2.2vw,20px);max-width:38em;margin:22px 0 0;color:rgba(10,26,5,.85)}
   .cta-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px;align-items:center}
   .copy-chip{
@@ -459,9 +445,9 @@
   .foot-giant{
     font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.05em;
     font-size:clamp(76px,17.5vw,264px);line-height:.88;margin:clamp(36px,5vw,56px) 0 0;
-    color:transparent;-webkit-text-stroke:2px rgba(180,242,36,.55);white-space:nowrap;
+    color:rgba(180,242,36,.18);white-space:nowrap;
   }
-  .foot-giant .fill{color:var(--lime);-webkit-text-stroke:0}
+  .foot-giant .fill{color:var(--lime)}
   .foot-base{
     display:flex;flex-wrap:wrap;gap:10px 36px;justify-content:space-between;
     border-top:1px solid var(--line);margin-top:clamp(28px,4vw,44px);padding-top:24px;
@@ -475,7 +461,12 @@
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 
   /* ============ Tablet ============ */
+  @media (max-width:1180px){
+    .nav-links a{padding:10px 9px;font-size:14px}
+  }
   @media (max-width:1024px){
+    .nav-links,.nav .btn{display:none}
+    .menu-btn{display:inline-flex}
     .nav-links a{padding:10px 10px;font-size:14.5px}
     .hero-bottom{grid-template-columns:1fr;align-items:start}
     .hero-audience{max-width:560px}
@@ -497,9 +488,6 @@
     .menu-btn{display:inline-flex}
     .logo-mark{width:40px;height:40px}
     .logo-name{font-size:26px}
-    .hero-meta .right{display:none}
-    h1.hero-title .outline{-webkit-text-stroke-width:1.6px}
-    .page-hero h1 .outline{-webkit-text-stroke-width:1.6px}
     .hero-ctas .btn{flex:1 1 100%}
     .stats{grid-template-columns:repeat(3,1fr)}
     .stats>div{padding:22px 8px 26px}
@@ -512,7 +500,6 @@
     .cta-actions .btn{flex:1 1 100%}
     .copy-chip{width:100%;justify-content:space-between}
     .contact-card .copy-chip{width:100%}
-    .foot-giant{-webkit-text-stroke-width:1.4px}
   }
   @media (max-width:480px){
     body{font-size:16px}
@@ -532,10 +519,6 @@
   ::-webkit-scrollbar-thumb{background:#29486e;border-radius:8px;border:3px solid #03101f}
   ::-webkit-scrollbar-thumb:hover{background:var(--lime)}
   :focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:6px}
-  body::after{
-    content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
-  }
   #progressBar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--lime);transform-origin:0 50%;transform:scaleX(0);z-index:300;pointer-events:none}
   header{transition:background .3s ease,box-shadow .3s ease,border-color .3s ease}
   header.scrolled{background:rgba(3,13,26,.96);box-shadow:0 18px 44px rgba(0,0,0,.42);border-bottom-color:rgba(180,242,36,.28)}
@@ -566,20 +549,12 @@
   @keyframes preBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
   .pre-sub{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.34em;color:var(--muted-2);text-transform:uppercase}
 
-  /* Hero aurora + kinetic */
-  .aurora{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;will-change:transform}
-  .aurora.a1{width:560px;height:560px;right:-140px;top:-210px;background:radial-gradient(circle,rgba(180,242,36,.34),transparent 65%);animation:drift1 11s ease-in-out infinite alternate}
-  .aurora.a2{width:640px;height:640px;left:-260px;top:180px;background:radial-gradient(circle,rgba(38,110,220,.42),transparent 65%);animation:drift2 13s ease-in-out infinite alternate}
-  .aurora.a3{width:380px;height:380px;left:44%;top:-160px;background:radial-gradient(circle,rgba(120,220,255,.2),transparent 65%);animation:drift1 15s ease-in-out infinite alternate-reverse}
-  @keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(-70px,56px) scale(1.14)}}
-  @keyframes drift2{from{transform:translate(0,0) scale(1.08)}to{transform:translate(84px,-44px) scale(.94)}}
+  /* Hero kinetic headline */
   h1.hero-title{font-size:clamp(56px,12vw,172px)}
   h1.hero-title .row{animation:heroUp .95s cubic-bezier(.16,.84,.24,1) both}
   h1.hero-title .row:nth-child(2){animation-delay:.1s}
   h1.hero-title .row:nth-child(3){animation-delay:.2s}
   @keyframes heroUp{from{opacity:0;transform:translateY(46px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 -12% 0)}}
-  .hero-rail{position:absolute;right:clamp(10px,2.4vw,34px);top:210px;writing-mode:vertical-rl;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.34em;color:var(--muted-2);text-transform:uppercase;pointer-events:none}
-  .hero-rail b{color:var(--lime);font-weight:600}
   .kinetic{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 16px;margin-top:clamp(26px,4vw,42px);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.025em;font-size:clamp(24px,3.6vw,42px);line-height:1.1}
   .kinetic .pre{color:var(--muted);font-weight:600}
   .kinetic .word-wrap{display:inline-grid;overflow:hidden;vertical-align:bottom}
@@ -587,7 +562,6 @@
   .kinetic .word.out{transform:translateY(-105%);opacity:0}
   .kinetic .word.incoming{transform:translateY(105%);opacity:0;transition:none}
   .kinetic .tail{color:var(--ink)}
-  .hero-mark{will-change:transform}
   .stats .num{font-variant-numeric:tabular-nums}
   .marquee:hover .marquee-track{animation-play-state:paused}
 
@@ -604,12 +578,12 @@
   @keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 
   /* Tilt / shine cards */
-  .pack,.contact-card,.hero-audience,.show-card{position:relative}
-  .pack::before,.contact-card::before,.show-card::before{
+  .pack,.contact-card,.hero-audience,.show-card,.project-card,.review-card{position:relative}
+  .pack::before,.contact-card::before,.show-card::before,.project-card::before,.review-card::before{
     content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .3s ease;
     background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(180,242,36,.16),transparent 55%);
   }
-  .pack:hover::before,.contact-card:hover::before,.show-card:hover::before{opacity:1}
+  .pack:hover::before,.contact-card:hover::before,.show-card:hover::before,.project-card:hover::before,.review-card:hover::before{opacity:1}
   .pack.featured::before{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.35),transparent 55%)}
   [data-tilt]{transform-style:preserve-3d;will-change:transform}
 
@@ -627,10 +601,6 @@
   .rp-inner{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column}
   .rp-kind{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;opacity:.75}
   .rp-title{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.03em;font-size:34px;line-height:1.02;margin-top:auto;max-width:8em}
-  .rp-ring{position:absolute;right:-44px;top:-44px;width:150px;height:150px;border-radius:50%;border:26px solid currentColor;opacity:.16}
-  .rp-bars{position:absolute;right:22px;top:52px;display:grid;gap:7px}
-  .rp-bars i{display:block;height:8px;border-radius:99px;background:currentColor;opacity:.55}
-  .rp-bars i:nth-child(1){width:86px}.rp-bars i:nth-child(2){width:58px}.rp-bars i:nth-child(3){width:72px}
   @media (hover:none),(max-width:1024px){#rowPreview{display:none}}
 
   /* Cursor ring */
@@ -683,12 +653,10 @@
 
   /* Lime manifesto */
   .manifesto{background:var(--lime);color:var(--lime-ink);position:relative;overflow:hidden}
-  .manifesto .star{position:absolute;right:clamp(8px,5vw,70px);top:clamp(20px,4vw,54px);font-size:clamp(54px,8vw,110px);line-height:1;animation:spinSlow 14s linear infinite;opacity:.9}
-  @keyframes spinSlow{to{transform:rotate(360deg)}}
   .manifesto .sec-label{color:var(--lime-ink)}
   .manifesto .sec-label .dot{background:var(--lime-ink)}
   .manifesto h2{font-size:clamp(42px,10.5vw,150px);line-height:.92;letter-spacing:-.045em;max-width:none;text-transform:uppercase}
-  .manifesto h2 .outline{color:transparent;-webkit-text-stroke:2.5px var(--lime-ink)}
+  .manifesto h2 .solid{color:var(--lime-ink);text-decoration:underline;text-decoration-color:#fff;text-decoration-thickness:.07em;text-underline-offset:.14em}
   .manifesto-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(26px,5vw,72px);align-items:end;margin-top:clamp(30px,4.5vw,50px)}
   .manifesto p{font-size:clamp(17px,2.2vw,21px);line-height:1.55;margin:0;max-width:32em;color:rgba(10,26,5,.88)}
   .manifesto p b{color:var(--lime-ink)}
@@ -701,29 +669,127 @@
   .mani-stats .lab{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-top:8px;color:rgba(10,26,5,.75)}
 
   .foot-giant{transition:color .4s ease}
-  .foot-giant:hover{color:rgba(180,242,36,.22)}
+  .foot-giant:hover{color:rgba(180,242,36,.32)}
   .index-row h3{transition:transform .25s ease}
   a.index-row:hover h3,.index-row:hover h3{transform:translateX(6px)}
 
   @media (max-width:1024px){
-    .hero-rail{display:none}
     .show-grid{grid-template-columns:1fr;max-width:620px}
     .manifesto-grid{grid-template-columns:1fr}
   }
   @media (max-width:820px){
-    .manifesto h2 .outline{-webkit-text-stroke-width:1.6px}
     .mani-stats{grid-template-columns:repeat(2,1fr)}
     .mani-stats>div{padding-bottom:16px}
     .show-visual{height:232px}
     .mock-phone{right:22px}
-    .aurora.a1{width:340px;height:340px}
-    .aurora.a2{width:380px;height:380px}
   }
   @media (prefers-reduced-motion:reduce){
     #preloader{display:none}
-    .aurora,.manifesto .star,h1.hero-title .row{animation:none!important}
+    h1.hero-title .row{animation:none!important}
   }
 
+
+  /* ============ Social links ============ */
+  .socials{display:flex;flex-wrap:wrap;gap:10px}
+  .social-link{
+    width:48px;height:48px;border-radius:50%;border:1px solid var(--line-strong);
+    display:grid;place-items:center;color:var(--muted);text-decoration:none;flex:none;
+    transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease;
+  }
+  .social-link svg{width:21px;height:21px}
+  .social-link:hover{background:var(--lime);color:var(--lime-ink);border-color:var(--lime);transform:translateY(-2px)}
+  .foot-socials{margin-top:22px}
+  .social-panel{margin-top:clamp(44px,6vw,64px);border:1px solid var(--line-strong);border-radius:26px;padding:clamp(26px,4vw,40px);background:rgba(10,33,60,.55)}
+  .social-panel .t{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--lime)}
+  .social-panel h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.025em;font-size:clamp(26px,3.4vw,38px);margin:14px 0 8px}
+  .social-panel>p{color:var(--muted);margin:0 0 26px;max-width:38em;font-size:15.5px}
+  .social-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .social-card{
+    display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);
+    border:1px solid var(--line);border-radius:18px;padding:14px 16px;min-height:64px;
+    transition:border-color .18s ease,background .18s ease,transform .18s ease;
+  }
+  .social-card:hover{border-color:var(--lime);background:rgba(180,242,36,.07);transform:translateY(-2px)}
+  .social-card .ic{width:42px;height:42px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;flex:none}
+  .social-card .ic svg{width:20px;height:20px}
+  .social-card b{display:block;font-size:15.5px;line-height:1.25}
+  .social-card small{color:var(--muted-2);font-size:13px;overflow-wrap:anywhere}
+  .social-card .arr{margin-left:auto;color:var(--lime);font-weight:800}
+
+  /* ============ Portfolio / Clients / Reviews ============ */
+  .sample-note{
+    display:inline-flex;align-items:center;gap:10px;margin-top:26px;
+    border:1.5px dashed rgba(180,242,36,.55);border-radius:999px;padding:9px 18px;
+    font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--muted);
+  }
+  .sample-note b{color:var(--lime)}
+  .filter-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(34px,5vw,48px)}
+  .filter-btn{
+    min-height:46px;padding:10px 20px;border-radius:999px;border:1px solid var(--line-strong);
+    background:transparent;color:var(--muted);font-weight:800;font-size:14.5px;
+    transition:background .16s ease,color .16s ease,border-color .16s ease;
+  }
+  .filter-btn:hover{color:var(--ink);border-color:var(--lime)}
+  .filter-btn.active{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+  .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+  .project-card{
+    border:1px solid var(--line-strong);border-radius:26px;overflow:hidden;
+    background:rgba(10,33,60,.55);display:flex;flex-direction:column;
+    transition:transform .25s ease,border-color .25s ease;
+  }
+  .project-card:hover{transform:translateY(-4px);border-color:var(--lime)}
+  .project-card.hide{display:none}
+  .project-visual{height:210px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+  .pv-navy{background:linear-gradient(155deg,#0c2748,#04101f 75%);color:var(--ink)}
+  .pv-lime{background:linear-gradient(155deg,#c9ff45,var(--lime) 55%,#8fd10a);color:var(--lime-ink)}
+  .pv-paper{background:linear-gradient(155deg,#ffffff,#e7efdb);color:var(--dark-ink)}
+  .pv-blue{background:linear-gradient(155deg,#1757ad,#071a30 80%);color:#fff}
+  .project-visual .cat{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;opacity:.75}
+  .project-visual .mono-mark{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.05em;font-size:84px;line-height:.85}
+  .project-visual .mono-mark span{color:var(--lime)}
+  .pv-lime .mono-mark span,.pv-paper .mono-mark span{color:#5b8a00}
+  .project-body{padding:24px 26px 28px;display:flex;flex-direction:column;flex:1}
+  .project-body .client{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
+  .project-body h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.025em;font-size:25px;line-height:1.1;margin:12px 0 10px}
+  .project-body p{color:var(--muted);font-size:15.5px;margin:0}
+  .project-body .tags{margin-top:auto;padding-top:20px}
+  .project-body .tags li{border-color:var(--line-strong);color:var(--muted)}
+  .clients-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(36px,5vw,52px)}
+  .client-cell{
+    border:1px solid var(--dark-line);border-radius:20px;padding:26px 22px;min-height:118px;
+    display:flex;flex-direction:column;justify-content:center;gap:6px;background:#f8fbf0;
+    transition:border-color .18s ease,transform .18s ease;
+  }
+  .client-cell:hover{border-color:var(--dark-ink);transform:translateY(-3px)}
+  .client-cell b{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.03em;font-size:clamp(20px,2.4vw,27px);line-height:1.05}
+  .client-cell b span{color:#5b8a00}
+  .client-cell small{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--dark-muted)}
+  .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(36px,5vw,52px)}
+  .review-card{
+    border:1px solid var(--line-strong);border-radius:26px;padding:clamp(24px,3vw,32px);
+    background:rgba(10,33,60,.55);display:flex;flex-direction:column;
+    transition:transform .25s ease,border-color .25s ease;
+  }
+  .review-card:hover{transform:translateY(-4px);border-color:var(--lime)}
+  .stars{color:var(--lime);font-size:19px;letter-spacing:3px;line-height:1}
+  .stars .dim{color:rgba(169,196,235,.35)}
+  .review-card blockquote{margin:18px 0 0;color:var(--ink);font-size:16.5px;line-height:1.6}
+  .review-card .svc{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
+  .review-who{display:flex;align-items:center;gap:13px;margin-top:auto;padding-top:24px}
+  .review-who .ava{width:48px;height:48px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:17px;flex:none}
+  .review-who b{display:block;font-size:15.5px;line-height:1.3}
+  .review-who small{color:var(--muted-2);font-size:13px}
+  @media (max-width:1024px){
+    .project-grid,.reviews-grid{grid-template-columns:repeat(2,1fr)}
+    .clients-grid{grid-template-columns:repeat(2,1fr)}
+    .social-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:640px){
+    .project-grid,.reviews-grid,.social-grid{grid-template-columns:1fr}
+    .clients-grid{grid-template-columns:1fr 1fr}
+    .client-cell{padding:20px 16px;min-height:104px}
+    .project-visual{height:190px}
+  }
 </style>
 </head>
 <body>
@@ -738,8 +804,6 @@
 </div>
 <div id="cursorRing" aria-hidden="true"></div>
 <div id="rowPreview" aria-hidden="true" data-variant="0">
-  <div class="rp-ring"></div>
-  <div class="rp-bars"><i></i><i></i><i></i></div>
   <div class="rp-inner"><span class="rp-kind">Notiq — Make</span><span class="rp-title">Creative Design</span></div>
 </div>
 
@@ -750,10 +814,13 @@
     <path d="M14 35V13l20 22V13" fill="none" stroke="#04101f" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter"/>
     <circle cx="39" cy="9" r="5" fill="#04101f"/>
   </symbol>
-  <symbol id="notiq-mark-outline" viewBox="0 0 48 48">
-    <path d="M8 42V6l32 36V6" fill="none" stroke="#b4f224" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
-    <circle cx="43" cy="5" r="4" fill="#b4f224"/>
-  </symbol>
+
+  <symbol id="icon-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" stroke="none"/></g></symbol>
+  <symbol id="icon-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M13.6 21v-7.2h2.5l.4-3h-2.9V8.9c0-.9.3-1.5 1.6-1.5h1.4V4.7c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.2v3h2.5V21h2.9z"/></symbol>
+  <symbol id="icon-tiktok" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5v11"/><path d="M14.5 3.5c.4 2.7 2.2 4.5 5 4.8"/><circle cx="10.8" cy="15.8" r="3.7"/></g></symbol>
+  <symbol id="icon-youtube" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.3v5.4l4.8-2.7z" fill="currentColor" stroke="none"/></g></symbol>
+  <symbol id="icon-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M4.5 4.5l15 15M19.5 4.5l-15 15"/></symbol>
+  <symbol id="icon-linkedin" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7.6" cy="7.4" r="1.35"/><rect x="6.4" y="10.2" width="2.4" height="6.6"/><path d="M11 16.8v-6.6h2.3v.9c.4-.6 1.1-1.1 2.1-1.1 1.7 0 2.6 1.1 2.6 3.1v3.7h-2.4v-3.3c0-.9-.4-1.4-1.1-1.4-.8 0-1.2.6-1.2 1.4v3.3H11z"/></g></symbol>
 </svg>
 
 <header>
@@ -768,6 +835,8 @@
     <nav class="nav-links" aria-label="Main">
       <a href="#/home" data-nav="home">Home</a>
       <a href="#/services" data-nav="services">Services</a>
+      <a href="#/portfolio" data-nav="portfolio">Portfolio</a>
+      <a href="#/reviews" data-nav="reviews">Reviews</a>
       <a href="#/about" data-nav="about">About</a>
       <a href="#/packages" data-nav="packages">Packages</a>
       <a href="#/contact" data-nav="contact">Contact</a>
@@ -783,12 +852,15 @@
   <nav aria-label="Mobile">
     <a class="mm-link" href="#/home" data-nav="home"><span class="no">01</span>Home</a>
     <a class="mm-link" href="#/services" data-nav="services"><span class="no">02</span>Services</a>
-    <a class="mm-link" href="#/about" data-nav="about"><span class="no">03</span>About</a>
-    <a class="mm-link" href="#/packages" data-nav="packages"><span class="no">04</span>Packages</a>
-    <a class="mm-link" href="#/contact" data-nav="contact"><span class="no">05</span>Contact</a>
+    <a class="mm-link" href="#/portfolio" data-nav="portfolio"><span class="no">03</span>Portfolio</a>
+    <a class="mm-link" href="#/reviews" data-nav="reviews"><span class="no">04</span>Reviews</a>
+    <a class="mm-link" href="#/about" data-nav="about"><span class="no">05</span>About</a>
+    <a class="mm-link" href="#/packages" data-nav="packages"><span class="no">06</span>Packages</a>
+    <a class="mm-link" href="#/contact" data-nav="contact"><span class="no">07</span>Contact</a>
   </nav>
   <div class="mm-foot">
     <span>One Partner. Brand + Video + Ads.<br>Lahore, Pakistan</span>
+    <div class="socials" aria-label="Notiq Technologies on social media"><a class="social-link" href="https://www.instagram.com/notiqtechnologies" target="_blank" rel="noopener" aria-label="Notiq Technologies on Instagram"><svg aria-hidden="true"><use href="#icon-instagram"/></svg></a><a class="social-link" href="https://www.facebook.com/notiqtechnologies" target="_blank" rel="noopener" aria-label="Notiq Technologies on Facebook"><svg aria-hidden="true"><use href="#icon-facebook"/></svg></a><a class="social-link" href="https://www.tiktok.com/@notiqtechnologies" target="_blank" rel="noopener" aria-label="Notiq Technologies on TikTok"><svg aria-hidden="true"><use href="#icon-tiktok"/></svg></a><a class="social-link" href="https://www.youtube.com/@notiqtechnologies" target="_blank" rel="noopener" aria-label="Notiq Technologies on YouTube"><svg aria-hidden="true"><use href="#icon-youtube"/></svg></a><a class="social-link" href="https://x.com/notiqtechnologies" target="_blank" rel="noopener" aria-label="Notiq Technologies on X"><svg aria-hidden="true"><use href="#icon-x"/></svg></a><a class="social-link" href="https://www.linkedin.com/company/notiqtechnologies" target="_blank" rel="noopener" aria-label="Notiq Technologies on LinkedIn"><svg aria-hidden="true"><use href="#icon-linkedin"/></svg></a></div>
     <a class="btn btn-lime" href="#/contact">Get a Free Brand + Ads Audit ↗</a>
   </div>
 </div>
@@ -799,19 +871,15 @@
 <div class="page active" data-page="home">
 
   <div class="hero">
-    <div class="aurora a1" aria-hidden="true"></div><div class="aurora a2" aria-hidden="true"></div><div class="aurora a3" aria-hidden="true"></div>
-    <svg class="hero-mark" aria-hidden="true"><use href="#notiq-mark-outline"/></svg>
     <div class="wrap hero-inner">
       <div class="hero-meta">
         <span class="live"><i aria-hidden="true"></i>For B2B founders &amp; growing businesses</span>
-        <span class="right">31.52° N / 74.35° E — Gulberg, Lahore · Working worldwide</span>
       </div>
 
-      <div class="hero-rail" aria-hidden="true">Notiq® — The Growth Stack · <b>Scroll ↓</b></div>
       <h1 class="hero-title">
         <span class="row">One partner.</span>
         <span class="row lime">Brand + Video</span>
-        <span class="row outline"><span class="plus">+</span> Ads.</span>
+        <span class="row solid"><span class="plus">+</span> Ads.</span>
       </h1>
 
       <div class="kinetic" aria-label="We make brands, videos, campaigns and profiles that look premium">
@@ -1002,11 +1070,10 @@
 
 
   <section class="manifesto">
-    <div class="star" aria-hidden="true">✦</div>
     <div class="wrap">
       <div class="reveal">
         <span class="sec-label"><span class="dot"></span>The Notiq standard</span>
-        <h2><span class="outline">Average</span><br>is expensive.</h2>
+        <h2><span class="solid">Average</span><br>is expensive.</h2>
       </div>
       <div class="manifesto-grid reveal">
         <p>Every average-looking profile, post and ad quietly taxes your business — in trust, in enquiries, in the clients who chose someone who simply <b>looked more premium</b>. Notiq removes that tax.</p>
@@ -1060,7 +1127,7 @@
   <section class="lime-sec cta-band">
     <div class="wrap reveal">
       <span class="sec-label"><span class="dot" style="background:var(--lime-ink)"></span>Start here</span>
-      <h2>Your work is strong. Make it <span class="outline">look</span> that way.</h2>
+      <h2>Your work is strong. Make it <span class="solid">look</span> that way.</h2>
       <p>Get a free Brand + Ads Audit — a clear-eyed look at your brand, profile and advertising, and what to fix first. One message is all it takes.</p>
       <div class="cta-actions">
         <a class="btn btn-dark" href="#/contact">Get a Free Brand + Ads Audit ↗</a>
@@ -1167,7 +1234,7 @@
   <section class="lime-sec cta-band">
     <div class="wrap reveal">
       <span class="sec-label"><span class="dot" style="background:var(--lime-ink)"></span>Next step</span>
-      <h2>Not sure where to <span class="outline">start?</span></h2>
+      <h2>Not sure where to <span class="solid">start?</span></h2>
       <p>Start with the free Brand + Ads Audit. We'll tell you honestly what to fix first — and which services you actually need.</p>
       <div class="cta-actions">
         <a class="btn btn-dark" href="#/contact">Get a Free Brand + Ads Audit ↗</a>
@@ -1177,11 +1244,191 @@
   </section>
 </div>
 
+
+<!-- ================= PORTFOLIO ================= -->
+<div class="page" data-page="portfolio">
+  <div class="page-hero">
+    <div class="wrap">
+      <span class="sec-label"><span class="dot"></span>(03) — Portfolio</span>
+      <h1>Work that makes<br><span class="lime">brands look premium.</span></h1>
+      <p class="lede">Brand identities, video and paid campaigns built as one system — <strong>designed to earn attention, then turn it into enquiries.</strong></p>
+      <span class="sample-note"><b>SAMPLE SHOWCASE</b> Placeholder projects — real client work will replace these.</span>
+    </div>
+  </div>
+
+  <section style="padding-top:clamp(10px,3vw,30px)">
+    <div class="wrap">
+      <div class="filter-row reveal" role="group" aria-label="Filter portfolio projects">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All work</button>
+        <button type="button" class="filter-btn" data-filter="branding" aria-pressed="false">Branding</button>
+        <button type="button" class="filter-btn" data-filter="video" aria-pressed="false">Video</button>
+        <button type="button" class="filter-btn" data-filter="ads" aria-pressed="false">Paid Ads</button>
+        <button type="button" class="filter-btn" data-filter="linkedin" aria-pressed="false">LinkedIn</button>
+      </div>
+      <div class="project-grid" id="projectGrid">
+        <article class="project-card reveal" data-cat="linkedin branding">
+          <div class="project-visual pv-navy"><span class="cat">LinkedIn Branding</span><span class="mono-mark">NP<span>.</span></span></div>
+          <div class="project-body">
+            <span class="client">NorthPeak Consulting</span>
+            <h3>Founder profile, rebuilt end to end</h3>
+            <p>Headline, banner, About and featured section rebuilt so the founder reads like the obvious choice in B2B consulting.</p>
+            <ul class="tags"><li>Profile optimisation</li><li>Banner design</li><li>Content system</li></ul>
+          </div>
+        </article>
+        <article class="project-card reveal" data-cat="ads video">
+          <div class="project-visual pv-lime"><span class="cat">Meta + TikTok Ads</span><span class="mono-mark">Z<span>.</span></span></div>
+          <div class="project-body">
+            <span class="client">Zayra Skincare</span>
+            <h3>Launch campaign creative &amp; video ads</h3>
+            <p>Scroll-stopping ad creative and short video ads for a skincare launch — one look across Meta and TikTok.</p>
+            <ul class="tags"><li>Ad creative</li><li>Video ads</li><li>Campaign setup</li></ul>
+          </div>
+        </article>
+        <article class="project-card reveal" data-cat="branding ads">
+          <div class="project-visual pv-paper"><span class="cat">Identity + Google Ads</span><span class="mono-mark">UN<span>.</span></span></div>
+          <div class="project-body">
+            <span class="client">UrbanNest Realty</span>
+            <h3>Premium identity for a property brand</h3>
+            <p>A clean identity system and search campaigns that catch buyers already looking — measured to the click.</p>
+            <ul class="tags"><li>Brand identity</li><li>Google Ads</li><li>Social creatives</li></ul>
+          </div>
+        </article>
+        <article class="project-card reveal" data-cat="video">
+          <div class="project-visual pv-blue"><span class="cat">Video Editing</span><span class="mono-mark">FF<span>.</span></span></div>
+          <div class="project-body">
+            <span class="client">FitFuel Pakistan</span>
+            <h3>Reels cut for retention</h3>
+            <p>Founder videos and reels with strong first-three-second hooks, clean captions and pacing that holds attention.</p>
+            <ul class="tags"><li>Reels &amp; shorts</li><li>Captions</li><li>Hooks</li></ul>
+          </div>
+        </article>
+        <article class="project-card reveal" data-cat="ads linkedin">
+          <div class="project-visual pv-navy"><span class="cat">LinkedIn Ads</span><span class="mono-mark">CB<span>.</span></span></div>
+          <div class="project-body">
+            <span class="client">CloudBridge IT</span>
+            <h3>B2B campaigns by role &amp; industry</h3>
+            <p>LinkedIn campaigns reaching decision-makers by role and company, with creative made in-house for fast testing.</p>
+            <ul class="tags"><li>LinkedIn Ads</li><li>Ad creative</li><li>Reporting</li></ul>
+          </div>
+        </article>
+        <article class="project-card reveal" data-cat="branding video">
+          <div class="project-visual pv-lime"><span class="cat">Social Creative + Video</span><span class="mono-mark">MC<span>.</span></span></div>
+          <div class="project-body">
+            <span class="client">Maison Café</span>
+            <h3>A feed that looks as good as it tastes</h3>
+            <p>Social creative and short videos with one recognisable standard across every post, story and ad.</p>
+            <ul class="tags"><li>Social creatives</li><li>Short video</li><li>Brand look</li></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="light">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="sec-label"><span class="dot"></span>Our clients</span>
+        <h2>Brands we grow with.</h2>
+        <p class="sec-intro">Founders and businesses who wanted one partner across brand, video and ads — sample client list shown for now.</p>
+      </div>
+      <div class="clients-grid reveal">
+        <div class="client-cell"><b>NorthPeak<span>.</span></b><small>B2B Consulting</small></div>
+        <div class="client-cell"><b>Zayra<span>.</span></b><small>Skincare &amp; Beauty</small></div>
+        <div class="client-cell"><b>UrbanNest<span>.</span></b><small>Real Estate</small></div>
+        <div class="client-cell"><b>FitFuel<span>.</span></b><small>Health &amp; Fitness</small></div>
+        <div class="client-cell"><b>CloudBridge<span>.</span></b><small>IT Services</small></div>
+        <div class="client-cell"><b>Maison Café<span>.</span></b><small>Hospitality</small></div>
+        <div class="client-cell"><b>EduSpark<span>.</span></b><small>Education</small></div>
+        <div class="client-cell"><b>Vertex Legal<span>.</span></b><small>Legal Services</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lime-sec cta-band">
+    <div class="wrap reveal">
+      <span class="sec-label"><span class="dot" style="background:var(--lime-ink)"></span>Your brand next</span>
+      <h2>Want work like <span class="solid">this?</span></h2>
+      <p>Start with the free Brand + Ads Audit — we'll show you exactly what to fix first.</p>
+      <div class="cta-actions">
+        <a class="btn btn-dark" href="#/contact">Get a Free Brand + Ads Audit ↗</a>
+        <a class="btn btn-dark" href="#/reviews" style="background:transparent;color:var(--lime-ink);border-color:rgba(10,26,5,.5)">Read reviews</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= REVIEWS ================= -->
+<div class="page" data-page="reviews">
+  <div class="page-hero">
+    <div class="wrap">
+      <span class="sec-label"><span class="dot"></span>(04) — Reviews</span>
+      <h1>Clients say it<br><span class="lime">better than we can.</span></h1>
+      <p class="lede">One partner across brand, video and ads — and <strong>every rupee tracked</strong>. Here's how that feels from the client's side.</p>
+      <span class="sample-note"><b>SAMPLE REVIEWS</b> Placeholder testimonials — real client reviews will replace these.</span>
+    </div>
+  </div>
+
+  <section style="padding-top:clamp(10px,3vw,30px)">
+    <div class="wrap">
+      <div class="reviews-grid" style="margin-top:0">
+        <article class="review-card reveal">
+          <div class="stars" aria-label="Rated 5 out of 5">★★★★★</div>
+          <blockquote>"My LinkedIn profile finally looks like the level of work we actually do. Enquiries started coming from people who had clearly read the profile first."</blockquote>
+          <span class="svc">LinkedIn Branding</span>
+          <div class="review-who"><span class="ava" aria-hidden="true">AR</span><span><b>Ahmed Raza</b><small>Founder, NorthPeak Consulting</small></span></div>
+        </article>
+        <article class="review-card reveal">
+          <div class="stars" aria-label="Rated 5 out of 5">★★★★★</div>
+          <blockquote>"Creative and ads under one roof changed everything. No more waiting on a designer while a campaign sits paused — testing actually happens weekly."</blockquote>
+          <span class="svc">Meta + TikTok Ads</span>
+          <div class="review-who"><span class="ava" aria-hidden="true">SK</span><span><b>Sara Khan</b><small>Marketing Lead, Zayra Skincare</small></span></div>
+        </article>
+        <article class="review-card reveal">
+          <div class="stars" aria-label="Rated 5 out of 5">★★★★★</div>
+          <blockquote>"Straight answers, plain reporting, and a brand that looks premium next to much bigger competitors. Exactly what we needed."</blockquote>
+          <span class="svc">Identity + Google Ads</span>
+          <div class="review-who"><span class="ava" aria-hidden="true">BA</span><span><b>Bilal Ahmed</b><small>Director, UrbanNest Realty</small></span></div>
+        </article>
+        <article class="review-card reveal">
+          <div class="stars" aria-label="Rated 5 out of 5">★★★★★</div>
+          <blockquote>"The reels are cut properly — hook first, captions clean, no dead seconds. Our videos finally hold attention till the end."</blockquote>
+          <span class="svc">Video Editing</span>
+          <div class="review-who"><span class="ava" aria-hidden="true">MF</span><span><b>Mahnoor Fatima</b><small>Owner, FitFuel Pakistan</small></span></div>
+        </article>
+        <article class="review-card reveal">
+          <div class="stars" aria-label="Rated 4 out of 5">★★★★<span class="dim">★</span></div>
+          <blockquote>"LinkedIn ads targeted by role and industry, with creative refreshed without hand-offs. One partner, zero blame games."</blockquote>
+          <span class="svc">LinkedIn Ads</span>
+          <div class="review-who"><span class="ava" aria-hidden="true">DS</span><span><b>Daniyal Sheikh</b><small>CEO, CloudBridge IT</small></span></div>
+        </article>
+        <article class="review-card reveal">
+          <div class="stars" aria-label="Rated 5 out of 5">★★★★★</div>
+          <blockquote>"Our feed, stories and ads finally look like one brand. Customers mention the look before they mention the menu."</blockquote>
+          <span class="svc">Social Creative + Video</span>
+          <div class="review-who"><span class="ava" aria-hidden="true">AM</span><span><b>Ayesha Malik</b><small>Founder, Maison Café</small></span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="lime-sec cta-band">
+    <div class="wrap reveal">
+      <span class="sec-label"><span class="dot" style="background:var(--lime-ink)"></span>Start here</span>
+      <h2>Your review could be <span class="solid">next.</span></h2>
+      <p>Get a free Brand + Ads Audit and see what one partner across the whole stack can do for your brand.</p>
+      <div class="cta-actions">
+        <a class="btn btn-dark" href="#/contact">Get a Free Brand + Ads Audit ↗</a>
+        <a class="btn btn-dark" href="#/portfolio" style="background:transparent;color:var(--lime-ink);border-color:rgba(10,26,5,.5)">See portfolio</a>
+      </div>
+    </div>
+  </section>
+</div>
+
 <!-- ================= ABOUT ================= -->
 <div class="page" data-page="about">
   <div class="page-hero">
     <div class="wrap">
-      <span class="sec-label"><span class="dot"></span>(03) — About</span>
+      <span class="sec-label"><span class="dot"></span>(05) — About</span>
       <h1>One company.<br><span class="lime">Whole growth stack.</span></h1>
       <p class="lede">Notiq Technologies is a brand, video and paid-ads company based in <strong>Gulberg, Lahore, Pakistan</strong> — built so founders and businesses get their whole online growth handled by <strong>one partner</strong>, instead of a patchwork of separate freelancers.</p>
     </div>
@@ -1262,7 +1509,7 @@
   <section class="lime-sec cta-band">
     <div class="wrap reveal">
       <span class="sec-label"><span class="dot" style="background:var(--lime-ink)"></span>Work with us</span>
-      <h2>One partner. <span class="outline">Whole stack.</span></h2>
+      <h2>One partner. <span class="solid">Whole stack.</span></h2>
       <p>Brand, video and ads under one accountable partner — see the three ways to work together.</p>
       <div class="cta-actions">
         <a class="btn btn-dark" href="#/packages">See packages ↗</a>
@@ -1276,7 +1523,7 @@
 <div class="page" data-page="packages">
   <div class="page-hero">
     <div class="wrap">
-      <span class="sec-label"><span class="dot"></span>(04) — Packages</span>
+      <span class="sec-label"><span class="dot"></span>(06) — Packages</span>
       <h1>Three ways to<br><span class="lime">work together.</span></h1>
       <p class="lede">Pick the level of support that fits where your business is. Pricing is scoped to your goals — <strong>DM for details.</strong></p>
     </div>
@@ -1367,7 +1614,7 @@
 <div class="page" data-page="contact">
   <div class="page-hero">
     <div class="wrap">
-      <span class="sec-label"><span class="dot"></span>(05) — Contact</span>
+      <span class="sec-label"><span class="dot"></span>(07) — Contact</span>
       <h1>Your work is strong.<br>Make it <span class="lime">look</span> that way.</h1>
       <p class="lede">Get a free Brand + Ads Audit — a clear-eyed look at your brand, profile and advertising, and what to fix first. <strong>One message is all it takes.</strong></p>
     </div>
@@ -1402,6 +1649,13 @@
           <p>Working remotely with B2B founders and businesses anywhere — design, video and ads, all delivered online.</p>
           <a class="btn btn-ghost" href="#/about">About Notiq Technologies</a>
         </div>
+      </div>
+
+      <div class="social-panel reveal">
+        <span class="t">Follow Notiq</span>
+        <h3>@notiqtechnologies, everywhere.</h3>
+        <p>Brand, video and ads tips, behind-the-scenes work and new offers — one handle on every channel.</p>
+        <div class="social-grid"><a class="social-card" href="https://www.instagram.com/notiqtechnologies" target="_blank" rel="noopener" aria-label="Notiq Technologies on Instagram"><span class="ic"><svg aria-hidden="true"><use href="#icon-instagram"/></svg></span><span><b>Instagram</b><small>@notiqtechnologies</small></span><span class="arr" aria-hidden="true">↗</span></a><a class="social-card" href="https://www.facebook.com/notiqtechnologies" target="_blank" rel="noopener" aria-label="Notiq Technologies on Facebook"><span class="ic"><svg aria-hidden="true"><use href="#icon-facebook"/></svg></span><span><b>Facebook</b><small>@notiqtechnologies</small></span><span class="arr" aria-hidden="true">↗</span></a><a class="social-card" href="https://www.tiktok.com/@notiqtechnologies" target="_blank" rel="noopener" aria-label="Notiq Technologies on TikTok"><span class="ic"><svg aria-hidden="true"><use href="#icon-tiktok"/></svg></span><span><b>TikTok</b><small>@notiqtechnologies</small></span><span class="arr" aria-hidden="true">↗</span></a><a class="social-card" href="https://www.youtube.com/@notiqtechnologies" target="_blank" rel="noopener" aria-label="Notiq Technologies on YouTube"><span class="ic"><svg aria-hidden="true"><use href="#icon-youtube"/></svg></span><span><b>YouTube</b><small>@notiqtechnologies</small></span><span class="arr" aria-hidden="true">↗</span></a><a class="social-card" href="https://x.com/notiqtechnologies" target="_blank" rel="noopener" aria-label="Notiq Technologies on X"><span class="ic"><svg aria-hidden="true"><use href="#icon-x"/></svg></span><span><b>X</b><small>@notiqtechnologies</small></span><span class="arr" aria-hidden="true">↗</span></a><a class="social-card" href="https://www.linkedin.com/company/notiqtechnologies" target="_blank" rel="noopener" aria-label="Notiq Technologies on LinkedIn"><span class="ic"><svg aria-hidden="true"><use href="#icon-linkedin"/></svg></span><span><b>LinkedIn</b><small>Notiq Technologies</small></span><span class="arr" aria-hidden="true">↗</span></a></div>
       </div>
 
       <div class="next-steps">
@@ -1439,6 +1693,7 @@
           </span>
         </a>
         <p class="foot-tag">One Partner. Brand + Video + Ads. For B2B founders and growing businesses.</p>
+        <div class="socials foot-socials" aria-label="Notiq Technologies on social media"><a class="social-link" href="https://www.instagram.com/notiqtechnologies" target="_blank" rel="noopener" aria-label="Notiq Technologies on Instagram"><svg aria-hidden="true"><use href="#icon-instagram"/></svg></a><a class="social-link" href="https://www.facebook.com/notiqtechnologies" target="_blank" rel="noopener" aria-label="Notiq Technologies on Facebook"><svg aria-hidden="true"><use href="#icon-facebook"/></svg></a><a class="social-link" href="https://www.tiktok.com/@notiqtechnologies" target="_blank" rel="noopener" aria-label="Notiq Technologies on TikTok"><svg aria-hidden="true"><use href="#icon-tiktok"/></svg></a><a class="social-link" href="https://www.youtube.com/@notiqtechnologies" target="_blank" rel="noopener" aria-label="Notiq Technologies on YouTube"><svg aria-hidden="true"><use href="#icon-youtube"/></svg></a><a class="social-link" href="https://x.com/notiqtechnologies" target="_blank" rel="noopener" aria-label="Notiq Technologies on X"><svg aria-hidden="true"><use href="#icon-x"/></svg></a><a class="social-link" href="https://www.linkedin.com/company/notiqtechnologies" target="_blank" rel="noopener" aria-label="Notiq Technologies on LinkedIn"><svg aria-hidden="true"><use href="#icon-linkedin"/></svg></a></div>
       </div>
       <div class="foot-cols">
         <div class="foot-col">
@@ -1446,6 +1701,8 @@
           <nav aria-label="Footer pages">
             <a href="#/home">Home</a>
             <a href="#/services">Services</a>
+            <a href="#/portfolio">Portfolio</a>
+            <a href="#/reviews">Reviews</a>
             <a href="#/about">About</a>
             <a href="#/packages">Packages</a>
             <a href="#/contact">Contact</a>
@@ -1484,10 +1741,12 @@
   "use strict";
 
   /* ---------- Multipage routing (hash pages) ---------- */
-  var PAGES = ["home","services","about","packages","contact"];
+  var PAGES = ["home","services","portfolio","reviews","about","packages","contact"];
   var TITLES = {
     home: "Notiq Technologies — One Partner. Brand + Video + Ads.",
     services: "Services — Notiq Technologies",
+    portfolio: "Portfolio — Notiq Technologies",
+    reviews: "Reviews — Notiq Technologies",
     about: "About — Notiq Technologies",
     packages: "Packages — Notiq Technologies",
     contact: "Contact — Notiq Technologies"
@@ -1639,6 +1898,24 @@
     });
   }
 
+  /* ---------- Portfolio filter ---------- */
+  var filterBtns = document.querySelectorAll(".filter-btn");
+  var projectCards = document.querySelectorAll(".project-card");
+  filterBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var f = btn.getAttribute("data-filter");
+      filterBtns.forEach(function(b){
+        var on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      projectCards.forEach(function(card){
+        var cats = (card.getAttribute("data-cat") || "").split(" ");
+        card.classList.toggle("hide", f !== "all" && cats.indexOf(f) < 0);
+      });
+    });
+  });
+
   route();
 })();
 </script>
@@ -1664,16 +1941,12 @@
   /* Header state + scroll progress + hero parallax */
   var header = document.querySelector("header");
   var bar = document.getElementById("progressBar");
-  var heroMark = document.querySelector(".hero-mark");
   var ticking = false;
   function onScroll(){
     var y = window.scrollY || 0;
     header.classList.toggle("scrolled", y > 24);
     var max = document.documentElement.scrollHeight - window.innerHeight;
     bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
-    if(heroMark && !reduced && y < window.innerHeight){
-      heroMark.style.transform = "translateY(" + (y * 0.16) + "px) rotate(" + (y * 0.012) + "deg)";
-    }
     ticking = false;
   }
   window.addEventListener("scroll", function(){
@@ -1752,7 +2025,7 @@
   });
 
   /* Card tilt + shine tracking */
-  document.querySelectorAll(".pack,.contact-card,[data-tilt]").forEach(function(card){
+  document.querySelectorAll(".pack,.contact-card,.project-card,.review-card,[data-tilt]").forEach(function(card){
     card.addEventListener("mousemove", function(e){
       var r = card.getBoundingClientRect();
       var px = (e.clientX - r.left) / r.width;
@@ -1822,18 +2095,6 @@
     })();
   }
 
-  /* Hero mouse parallax on aurora */
-  var hero = document.querySelector(".hero");
-  var auroras = document.querySelectorAll(".aurora");
-  if(hero && auroras.length){
-    hero.addEventListener("mousemove", function(e){
-      var dx = (e.clientX / window.innerWidth - 0.5);
-      var dy = (e.clientY / window.innerHeight - 0.5);
-      auroras.forEach(function(a, i){
-        a.style.translate = (dx * (18 + i * 14)) + "px " + (dy * (14 + i * 10)) + "px";
-      });
-    });
-  }
 })();
 </script>
 </body>
