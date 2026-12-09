@@ -790,6 +790,167 @@
     .client-cell{padding:20px 16px;min-height:104px}
     .project-visual{height:190px}
   }
+
+  /* ============ Services sliding cards ============ */
+  .svc-slider{
+    width:100vw;margin-left:calc(50% - 50vw);
+    margin-top:clamp(36px,5vw,56px);
+  }
+  .svc-bar,.svc-controls{
+    max-width:1320px;margin:0 auto;padding:0 clamp(18px,4vw,44px);
+    display:flex;align-items:center;gap:18px;
+  }
+  .svc-bar{justify-content:space-between}
+  .svc-hint{
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--dark-muted);
+    display:inline-flex;align-items:center;gap:11px;
+  }
+  .svc-hint::before{content:"";width:34px;height:2px;background:#6da300;border-radius:2px}
+  .svc-arrows{display:flex;gap:10px;flex:none}
+  .svc-arrow{
+    width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(7,20,38,.4);
+    background:transparent;color:var(--dark-ink);font-size:21px;line-height:1;
+    display:grid;place-items:center;
+    transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease;
+  }
+  .svc-arrow:hover{background:var(--dark-ink);color:var(--lime);border-color:var(--dark-ink);transform:translateY(-2px)}
+  .svc-arrow:active{transform:translateY(0) scale(.96)}
+  .svc-viewport{
+    position:relative;overflow:hidden;cursor:grab;touch-action:pan-y;
+    padding:30px 0 38px;outline-offset:-4px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .svc-viewport.dragging{cursor:grabbing}
+  .svc-track{
+    display:flex;gap:clamp(16px,2.4vw,28px);width:max-content;position:relative;
+    will-change:transform;transition:transform .72s cubic-bezier(.16,.84,.24,1);
+  }
+  .svc-track.dragging,.svc-track.no-anim{transition:none}
+  .svc-card{
+    --card-ink:var(--ink);--card-muted:var(--muted);
+    --card-line:rgba(169,196,235,.35);--card-accent:var(--lime);
+    flex:0 0 min(620px,56vw);min-height:566px;
+    display:flex;flex-direction:column;
+    border-radius:30px;padding:clamp(26px,3.4vw,40px);
+    color:var(--card-ink);border:1.5px solid transparent;
+    opacity:.52;transform:scale(.925);filter:saturate(.82);
+    transition:transform .72s cubic-bezier(.16,.84,.24,1),opacity .55s ease,filter .55s ease,box-shadow .55s ease,border-color .55s ease;
+    user-select:none;-webkit-user-select:none;
+  }
+  .svc-card.is-active{
+    opacity:1;transform:scale(1);filter:none;border-color:rgba(109,163,0,.65);
+    box-shadow:0 36px 72px rgba(7,20,38,.30);
+  }
+  .svc-card.theme-navy{background:linear-gradient(155deg,#0c2748,#04101f 74%)}
+  .svc-card.theme-lime{
+    --card-ink:var(--lime-ink);--card-muted:rgba(10,26,5,.78);
+    --card-line:rgba(10,26,5,.38);--card-accent:var(--lime-ink);
+    background:linear-gradient(155deg,#c9ff45,var(--lime) 55%,#8fd10a);
+  }
+  .svc-card.theme-paper{
+    --card-ink:var(--dark-ink);--card-muted:var(--dark-muted);
+    --card-line:var(--dark-line);--card-accent:#5b8a00;
+    background:linear-gradient(155deg,#ffffff,#e7efdb);
+  }
+  .svc-card.theme-blue{
+    --card-ink:#fff;--card-muted:#c7dcff;
+    --card-line:rgba(255,255,255,.38);--card-accent:var(--lime);
+    background:linear-gradient(155deg,#1757ad,#071a30 80%);
+  }
+  .svc-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .svc-no{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;letter-spacing:.16em;color:var(--card-muted)}
+  .svc-kind{
+    font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--card-accent);
+    border:1px solid var(--card-line);border-radius:999px;padding:7px 14px;white-space:nowrap;
+  }
+  .svc-visual{
+    position:relative;overflow:hidden;height:192px;margin-top:26px;
+    border:1px solid var(--card-line);border-radius:22px;
+    background:radial-gradient(340px circle at 82% 12%,rgba(180,242,36,.28),transparent 62%),linear-gradient(140deg,rgba(255,255,255,.10),rgba(255,255,255,.02));
+    display:flex;align-items:flex-end;padding:22px 26px;
+  }
+  .theme-lime .svc-visual{background:radial-gradient(340px circle at 82% 12%,rgba(255,255,255,.5),transparent 62%),linear-gradient(140deg,rgba(10,26,5,.10),rgba(10,26,5,.02))}
+  .svc-visual::before{
+    content:"";position:absolute;right:-44px;top:-64px;width:196px;height:196px;
+    border:1.5px solid var(--card-line);border-radius:50%;
+  }
+  .svc-visual::after{
+    content:"";position:absolute;right:34px;top:34px;width:52px;height:52px;
+    border-radius:50%;background:var(--card-accent);opacity:.9;
+  }
+  .theme-lime .svc-visual::after{background:var(--dark-ink)}
+  .svc-glyph{
+    position:relative;z-index:1;
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+    letter-spacing:-.05em;font-size:clamp(76px,9vw,116px);line-height:.82;
+  }
+  .svc-glyph span{color:var(--card-accent)}
+  .theme-lime .svc-glyph span{color:#fff}
+  .svc-card h3{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.03em;
+    font-size:clamp(34px,4.4vw,52px);line-height:1.02;margin:30px 0 14px;
+  }
+  .svc-card>p{color:var(--card-muted);font-size:16.5px;margin:0;max-width:32em}
+  .svc-card .tags{margin-top:22px}
+  .svc-card .tags li{border-color:var(--card-line);color:var(--card-muted)}
+  .svc-foot{
+    margin-top:auto;padding-top:30px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .svc-link{
+    display:inline-flex;align-items:center;gap:9px;min-height:48px;
+    color:var(--card-accent);font-weight:800;font-size:15.5px;text-decoration:none;
+  }
+  .svc-link:hover{text-decoration:underline;text-underline-offset:4px}
+  .svc-foot .svc-mark{
+    width:50px;height:50px;flex:none;border-radius:50%;border:1px solid var(--card-line);
+    display:grid;place-items:center;font-size:19px;color:var(--card-accent);
+    transition:background .25s ease,color .25s ease,transform .25s ease;
+  }
+  .svc-card.is-active .svc-mark{background:var(--card-accent);color:var(--bg);transform:rotate(45deg)}
+  .theme-lime.is-active .svc-mark{color:var(--lime)}
+  .theme-paper.is-active .svc-mark{color:#fff}
+  .svc-controls{margin-top:2px}
+  .svc-dots{display:flex;align-items:center;gap:4px;flex:none}
+  .svc-dot{
+    width:30px;height:34px;padding:0;border:none;background:transparent;
+    display:grid;place-items:center;
+  }
+  .svc-dot::before{
+    content:"";display:block;width:18px;height:6px;border-radius:99px;
+    background:rgba(7,20,38,.24);transition:width .35s ease,background .35s ease;
+  }
+  .svc-dot:hover::before{background:rgba(7,20,38,.55)}
+  .svc-dot.is-active::before{width:42px;background:var(--dark-ink)}
+  .svc-progress{flex:1;height:3px;border-radius:99px;background:rgba(7,20,38,.14);overflow:hidden;min-width:40px}
+  .svc-progress i{
+    display:block;height:100%;width:100%;background:#6da300;border-radius:99px;
+    transform-origin:0 50%;transform:scaleX(.125);transition:transform .6s cubic-bezier(.16,.84,.24,1);
+  }
+  .svc-count{
+    font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;
+    letter-spacing:.14em;color:var(--dark-muted);flex:none;font-variant-numeric:tabular-nums;
+  }
+  .svc-count b{color:var(--dark-ink);font-size:17px}
+  @media (max-width:1024px){
+    .svc-card{flex-basis:min(600px,70vw)}
+  }
+  @media (max-width:640px){
+    .svc-card{flex-basis:84vw;min-height:528px;border-radius:26px;padding:24px 22px}
+    .svc-visual{height:156px;margin-top:20px;padding:18px 20px}
+    .svc-glyph{font-size:78px}
+    .svc-card h3{font-size:34px;margin-top:24px}
+    .svc-card>p{font-size:15.5px}
+    .svc-arrow{width:50px;height:50px}
+    .svc-hint{font-size:10.5px;letter-spacing:.13em}
+    .svc-hint::before{width:22px}
+    .svc-controls{gap:12px}
+    .svc-dot{width:22px}
+    .svc-dot::before{width:12px}
+    .svc-dot.is-active::before{width:30px}
+    .svc-viewport{padding:24px 0 32px}
+  }
 </style>
 </head>
 <body>
@@ -803,9 +964,6 @@
   </div>
 </div>
 <div id="cursorRing" aria-hidden="true"></div>
-<div id="rowPreview" aria-hidden="true" data-variant="0">
-  <div class="rp-inner"><span class="rp-kind">Notiq — Make</span><span class="rp-title">Creative Design</span></div>
-</div>
 
 <!-- Notiq logo mark: geometric N (growth diagonal) + signal dot -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -933,31 +1091,55 @@
         <h2>Everything your brand needs to look premium — and get clients.</h2>
         <p class="sec-intro">Creative that earns attention, video that holds it, and ads that turn it into enquiries.</p>
       </div>
-      <div class="index-list reveal">
-        <a class="index-row" href="#/services">
-          <span class="no">/01</span>
-          <h3>Creative Design</h3>
-          <p>Brand identities and campaign creative that make a strong business look like one.</p>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="index-row" href="#/services">
-          <span class="no">/02</span>
-          <h3>Video Editing</h3>
-          <p>Founder videos, reels and ad edits cut for retention — hook first, call to action last.</p>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="index-row" href="#/services">
-          <span class="no">/03</span>
-          <h3>Paid Ads ×5</h3>
-          <p>Google, Meta, TikTok, YouTube and LinkedIn — one strategy, end to end.</p>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="index-row" href="#/services">
-          <span class="no">/04</span>
-          <h3>LinkedIn Branding</h3>
-          <p>Profile optimisation that makes you look like the obvious choice in your market.</p>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
+      <div class="svc-slider reveal" data-slider aria-roledescription="carousel" aria-label="What we do — services slider">
+        <div class="svc-bar">
+          <span class="svc-hint">Drag, swipe or use arrows</span>
+          <div class="svc-arrows">
+            <button type="button" class="svc-arrow" data-prev aria-label="Previous service">←</button>
+            <button type="button" class="svc-arrow" data-next aria-label="Next service">→</button>
+          </div>
+        </div>
+        <div class="svc-viewport" data-viewport tabindex="0" aria-label="Services — use left and right arrow keys to browse">
+          <div class="svc-track" data-track>
+            <article class="svc-card theme-navy is-active">
+              <div class="svc-top"><span class="svc-no">01 / 04</span><span class="svc-kind">Brand</span></div>
+              <div class="svc-visual" aria-hidden="true"><span class="svc-glyph">Aa<span>.</span></span></div>
+              <h3>Creative Design</h3>
+              <p>Brand identities and campaign creative that make a strong business look like one.</p>
+              <ul class="tags"><li>Brand identity</li><li>Social creatives</li><li>Ad creative</li></ul>
+              <div class="svc-foot"><a class="svc-link" href="#/services">Explore service ↗</a><span class="svc-mark" aria-hidden="true">↗</span></div>
+            </article>
+            <article class="svc-card theme-lime">
+              <div class="svc-top"><span class="svc-no">02 / 04</span><span class="svc-kind">Video</span></div>
+              <div class="svc-visual" aria-hidden="true"><span class="svc-glyph">▶<span>.</span></span></div>
+              <h3>Video Editing</h3>
+              <p>Founder videos, reels and ad edits cut for retention — hook first, call to action last.</p>
+              <ul class="tags"><li>Reels &amp; shorts</li><li>Founder videos</li><li>Video ads</li></ul>
+              <div class="svc-foot"><a class="svc-link" href="#/services">Explore service ↗</a><span class="svc-mark" aria-hidden="true">↗</span></div>
+            </article>
+            <article class="svc-card theme-paper">
+              <div class="svc-top"><span class="svc-no">03 / 04</span><span class="svc-kind">Paid Ads</span></div>
+              <div class="svc-visual" aria-hidden="true"><span class="svc-glyph">×5<span>.</span></span></div>
+              <h3>Paid Ads ×5</h3>
+              <p>Google, Meta, TikTok, YouTube and LinkedIn — one strategy, end to end.</p>
+              <ul class="tags"><li>Google</li><li>Meta</li><li>TikTok</li><li>YouTube</li><li>LinkedIn</li></ul>
+              <div class="svc-foot"><a class="svc-link" href="#/services">Explore service ↗</a><span class="svc-mark" aria-hidden="true">↗</span></div>
+            </article>
+            <article class="svc-card theme-blue">
+              <div class="svc-top"><span class="svc-no">04 / 04</span><span class="svc-kind">Personal Brand</span></div>
+              <div class="svc-visual" aria-hidden="true"><span class="svc-glyph">in<span>.</span></span></div>
+              <h3>LinkedIn Branding</h3>
+              <p>Profile optimisation that makes you look like the obvious choice in your market.</p>
+              <ul class="tags"><li>Profile optimisation</li><li>Personal branding</li><li>Content design</li></ul>
+              <div class="svc-foot"><a class="svc-link" href="#/services">Explore service ↗</a><span class="svc-mark" aria-hidden="true">↗</span></div>
+            </article>
+          </div>
+        </div>
+        <div class="svc-controls">
+          <div class="svc-dots" data-dots></div>
+          <div class="svc-progress" aria-hidden="true"><i data-progress></i></div>
+          <span class="svc-count"><b data-current>01</b> / 04</span>
+        </div>
       </div>
       <div class="show-head reveal">
         <div>
@@ -1151,81 +1333,86 @@
 
   <section class="light" style="padding-top:clamp(48px,7vw,80px)">
     <div class="wrap">
-      <div class="index-list reveal" style="margin-top:0">
-        <div class="index-row">
-          <span class="no">/01</span>
-          <div>
-            <h3>Creative Design</h3>
-            <ul class="tags"><li>Brand identity</li><li>Social creatives</li><li>Ad creative</li><li>LinkedIn banners</li></ul>
+      <div class="svc-slider reveal" data-slider style="margin-top:0" aria-roledescription="carousel" aria-label="All services slider">
+        <div class="svc-bar">
+          <span class="svc-hint">8 services — drag, swipe or use arrows</span>
+          <div class="svc-arrows">
+            <button type="button" class="svc-arrow" data-prev aria-label="Previous service">←</button>
+            <button type="button" class="svc-arrow" data-next aria-label="Next service">→</button>
           </div>
-          <p>Brand identities and campaign creative that make a strong business look like one. Design built to sell, not just to decorate — every asset made with the ad, the feed and the client in mind.</p>
-          <span class="arrow" aria-hidden="true">✦</span>
         </div>
-        <div class="index-row">
-          <span class="no">/02</span>
-          <div>
-            <h3>Video Editing</h3>
-            <ul class="tags"><li>Reels &amp; shorts</li><li>Founder videos</li><li>Video ads</li><li>Captions &amp; hooks</li></ul>
+        <div class="svc-viewport" data-viewport tabindex="0" aria-label="All services — use left and right arrow keys to browse">
+          <div class="svc-track" data-track>
+            <article class="svc-card theme-navy is-active">
+              <div class="svc-top"><span class="svc-no">01 / 08</span><span class="svc-kind">Brand</span></div>
+              <div class="svc-visual" aria-hidden="true"><span class="svc-glyph">Aa<span>.</span></span></div>
+              <h3>Creative Design</h3>
+              <p>Brand identities and campaign creative that make a strong business look like one. Design built to sell, not just to decorate — every asset made with the ad, the feed and the client in mind.</p>
+              <ul class="tags"><li>Brand identity</li><li>Social creatives</li><li>Ad creative</li><li>LinkedIn banners</li></ul>
+              <div class="svc-foot"><a class="svc-link" href="#/contact">Get a free audit ↗</a><span class="svc-mark" aria-hidden="true">↗</span></div>
+            </article>
+            <article class="svc-card theme-lime">
+              <div class="svc-top"><span class="svc-no">02 / 08</span><span class="svc-kind">Video</span></div>
+              <div class="svc-visual" aria-hidden="true"><span class="svc-glyph">▶<span>.</span></span></div>
+              <h3>Video Editing</h3>
+              <p>Founder videos, reels and ad edits cut for retention — strong first three seconds, clean captions, pacing that keeps people watching until the call to action.</p>
+              <ul class="tags"><li>Reels &amp; shorts</li><li>Founder videos</li><li>Video ads</li><li>Captions &amp; hooks</li></ul>
+              <div class="svc-foot"><a class="svc-link" href="#/contact">Get a free audit ↗</a><span class="svc-mark" aria-hidden="true">↗</span></div>
+            </article>
+            <article class="svc-card theme-paper">
+              <div class="svc-top"><span class="svc-no">03 / 08</span><span class="svc-kind">Paid Ads</span></div>
+              <div class="svc-visual" aria-hidden="true"><span class="svc-glyph">G<span>.</span></span></div>
+              <h3>Google Ads</h3>
+              <p>Catch people already searching for what you sell — high intent, measured to the click.</p>
+              <ul class="tags"><li>Search</li><li>High intent</li><li>Measured to the click</li></ul>
+              <div class="svc-foot"><a class="svc-link" href="#/contact">Get a free audit ↗</a><span class="svc-mark" aria-hidden="true">↗</span></div>
+            </article>
+            <article class="svc-card theme-blue">
+              <div class="svc-top"><span class="svc-no">04 / 08</span><span class="svc-kind">Paid Ads</span></div>
+              <div class="svc-visual" aria-hidden="true"><span class="svc-glyph">∞<span>.</span></span></div>
+              <h3>Meta Ads</h3>
+              <p>Facebook &amp; Instagram campaigns with creative made in-house, so testing never waits on a designer.</p>
+              <ul class="tags"><li>Facebook</li><li>Instagram</li><li>In-house creative</li></ul>
+              <div class="svc-foot"><a class="svc-link" href="#/contact">Get a free audit ↗</a><span class="svc-mark" aria-hidden="true">↗</span></div>
+            </article>
+            <article class="svc-card theme-navy">
+              <div class="svc-top"><span class="svc-no">05 / 08</span><span class="svc-kind">Paid Ads</span></div>
+              <div class="svc-visual" aria-hidden="true"><span class="svc-glyph">♪<span>.</span></span></div>
+              <h3>TikTok Ads</h3>
+              <p>Native-feeling video ads built for the feed people actually scroll, not repurposed leftovers.</p>
+              <ul class="tags"><li>Native video</li><li>Built for the feed</li></ul>
+              <div class="svc-foot"><a class="svc-link" href="#/contact">Get a free audit ↗</a><span class="svc-mark" aria-hidden="true">↗</span></div>
+            </article>
+            <article class="svc-card theme-paper">
+              <div class="svc-top"><span class="svc-no">06 / 08</span><span class="svc-kind">Paid Ads</span></div>
+              <div class="svc-visual" aria-hidden="true"><span class="svc-glyph">▷<span>.</span></span></div>
+              <h3>YouTube Ads</h3>
+              <p>Video placements where buyers research — your story in front of the right audience.</p>
+              <ul class="tags"><li>Video placements</li><li>Buyer research</li></ul>
+              <div class="svc-foot"><a class="svc-link" href="#/contact">Get a free audit ↗</a><span class="svc-mark" aria-hidden="true">↗</span></div>
+            </article>
+            <article class="svc-card theme-blue">
+              <div class="svc-top"><span class="svc-no">07 / 08</span><span class="svc-kind">Paid Ads</span></div>
+              <div class="svc-visual" aria-hidden="true"><span class="svc-glyph">in<span>.</span></span></div>
+              <h3>LinkedIn Ads</h3>
+              <p>Reach founders and decision-makers by role, industry and company — B2B precision.</p>
+              <ul class="tags"><li>By role</li><li>By industry</li><li>By company</li></ul>
+              <div class="svc-foot"><a class="svc-link" href="#/contact">Get a free audit ↗</a><span class="svc-mark" aria-hidden="true">↗</span></div>
+            </article>
+            <article class="svc-card theme-lime">
+              <div class="svc-top"><span class="svc-no">08 / 08</span><span class="svc-kind">★ Highlighted service</span></div>
+              <div class="svc-visual" aria-hidden="true"><span class="svc-glyph">N<span>.</span></span></div>
+              <h3>LinkedIn Personal Branding &amp; Profile Optimisation</h3>
+              <p>Your profile is your first sales meeting. We rebuild it end to end — headline, banner, About, featured section — so it reads like the obvious choice in your market, then keep it visible with content that sounds like you.</p>
+              <ul class="tags"><li>Profile optimisation</li><li>Personal branding</li><li>Content design</li><li>Look like the obvious choice</li></ul>
+              <div class="svc-foot"><a class="svc-link" href="#/contact">Start with the free audit ↗</a><span class="svc-mark" aria-hidden="true">↗</span></div>
+            </article>
           </div>
-          <p>Founder videos, reels and ad edits cut for retention — strong first three seconds, clean captions, pacing that keeps people watching until the call to action.</p>
-          <span class="arrow" aria-hidden="true">✦</span>
         </div>
-        <div class="index-row">
-          <span class="no">/03</span>
-          <div>
-            <h3>Google Ads</h3>
-            <ul class="tags"><li>Search</li><li>High intent</li><li>Measured to the click</li></ul>
-          </div>
-          <p>Catch people already searching for what you sell — high intent, measured to the click.</p>
-          <span class="arrow" aria-hidden="true">✦</span>
-        </div>
-        <div class="index-row">
-          <span class="no">/04</span>
-          <div>
-            <h3>Meta Ads</h3>
-            <ul class="tags"><li>Facebook</li><li>Instagram</li><li>In-house creative</li></ul>
-          </div>
-          <p>Facebook &amp; Instagram campaigns with creative made in-house, so testing never waits on a designer.</p>
-          <span class="arrow" aria-hidden="true">✦</span>
-        </div>
-        <div class="index-row">
-          <span class="no">/05</span>
-          <div>
-            <h3>TikTok Ads</h3>
-            <ul class="tags"><li>Native video</li><li>Built for the feed</li></ul>
-          </div>
-          <p>Native-feeling video ads built for the feed people actually scroll, not repurposed leftovers.</p>
-          <span class="arrow" aria-hidden="true">✦</span>
-        </div>
-        <div class="index-row">
-          <span class="no">/06</span>
-          <div>
-            <h3>YouTube Ads</h3>
-            <ul class="tags"><li>Video placements</li><li>Buyer research</li></ul>
-          </div>
-          <p>Video placements where buyers research — your story in front of the right audience.</p>
-          <span class="arrow" aria-hidden="true">✦</span>
-        </div>
-        <div class="index-row">
-          <span class="no">/07</span>
-          <div>
-            <h3>LinkedIn Ads</h3>
-            <ul class="tags"><li>By role</li><li>By industry</li><li>By company</li></ul>
-          </div>
-          <p>Reach founders and decision-makers by role, industry and company — B2B precision.</p>
-          <span class="arrow" aria-hidden="true">✦</span>
-        </div>
-      </div>
-
-      <div class="highlight reveal">
-        <div>
-          <span class="tag">Highlighted service</span>
-          <h3>LinkedIn Personal Branding &amp; Profile Optimisation</h3>
-          <p>Your profile is your first sales meeting. We rebuild it end to end — headline, banner, About, featured section — so it reads like the obvious choice in your market, then keep it visible with content that sounds like you.</p>
-        </div>
-        <div class="side">
-          <div class="big">Look like<br>the obvious<br>choice.</div>
-          <p>Start with the free audit — see exactly what your profile is costing you.</p>
+        <div class="svc-controls">
+          <div class="svc-dots" data-dots></div>
+          <div class="svc-progress" aria-hidden="true"><i data-progress></i></div>
+          <span class="svc-count"><b data-current>01</b> / 08</span>
         </div>
       </div>
     </div>
@@ -2095,6 +2282,173 @@
     })();
   }
 
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.querySelectorAll("[data-slider]").forEach(function(root){
+    var viewport = root.querySelector("[data-viewport]");
+    var track = root.querySelector("[data-track]");
+    var cards = Array.prototype.slice.call(track.querySelectorAll(".svc-card"));
+    var prevBtn = root.querySelector("[data-prev]");
+    var nextBtn = root.querySelector("[data-next]");
+    var dotsWrap = root.querySelector("[data-dots]");
+    var progress = root.querySelector("[data-progress]");
+    var currentEl = root.querySelector("[data-current]");
+    if(!viewport || !track || !cards.length) return;
+
+    var index = 0;
+    var dots = [];
+    var hoverPause = false;
+    var focusPause = false;
+    var dragPause = false;
+    var inView = false;
+    var resumeAt = 0;
+    var timer = null;
+
+    function pad(n){ return (n < 10 ? "0" : "") + n; }
+
+    cards.forEach(function(card, i){
+      var title = card.querySelector("h3");
+      card.setAttribute("aria-roledescription", "slide");
+      card.setAttribute("aria-label", (i + 1) + " of " + cards.length + (title ? ": " + title.textContent.trim() : ""));
+      var dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "svc-dot" + (i === 0 ? " is-active" : "");
+      dot.setAttribute("aria-label", "Go to service " + (i + 1) + (title ? ": " + title.textContent.trim() : ""));
+      if(i === 0) dot.setAttribute("aria-current", "true");
+      dot.addEventListener("click", function(){ go(i, true); });
+      dotsWrap.appendChild(dot);
+      dots.push(dot);
+      card.addEventListener("click", function(e){
+        if(i !== index && !e.target.closest("a,button")) go(i, true);
+      });
+      card.addEventListener("focusin", function(){
+        if(i !== index) go(i, true);
+      });
+    });
+
+    function offsetFor(i){
+      var card = cards[i];
+      return card.offsetLeft - (viewport.clientWidth - card.offsetWidth) / 2;
+    }
+    function render(animate){
+      if(animate === false) track.classList.add("no-anim");
+      track.style.transform = "translate3d(" + (-offsetFor(index)) + "px,0,0)";
+      cards.forEach(function(card, i){ card.classList.toggle("is-active", i === index); });
+      dots.forEach(function(dot, i){
+        dot.classList.toggle("is-active", i === index);
+        if(i === index) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
+      if(progress) progress.style.transform = "scaleX(" + ((index + 1) / cards.length) + ")";
+      if(currentEl) currentEl.textContent = pad(index + 1);
+      if(animate === false){
+        void track.offsetWidth;
+        track.classList.remove("no-anim");
+      }
+    }
+    function go(i, manual){
+      index = ((i % cards.length) + cards.length) % cards.length;
+      render(true);
+      if(manual) resumeAt = Date.now() + 7000;
+      schedule();
+    }
+    function next(manual){ go(index + 1, manual); }
+    function prev(manual){ go(index - 1, manual); }
+
+    prevBtn.addEventListener("click", function(){ prev(true); });
+    nextBtn.addEventListener("click", function(){ next(true); });
+    viewport.addEventListener("keydown", function(e){
+      if(e.key === "ArrowRight"){ e.preventDefault(); next(true); }
+      else if(e.key === "ArrowLeft"){ e.preventDefault(); prev(true); }
+    });
+
+    /* Gentle auto-play: pauses on hover, focus, touch/drag, off-screen or hidden tab */
+    function canAutoplay(){
+      return !reduced && inView && !hoverPause && !focusPause && !dragPause &&
+        !document.hidden && Date.now() >= resumeAt &&
+        !!root.closest(".page.active");
+    }
+    function schedule(){
+      if(timer) clearTimeout(timer);
+      if(reduced) return;
+      timer = setTimeout(function tick(){
+        if(canAutoplay()){ next(false); }
+        else { timer = setTimeout(tick, 900); }
+      }, 4200);
+    }
+    root.addEventListener("mouseenter", function(){ hoverPause = true; });
+    root.addEventListener("mouseleave", function(){ hoverPause = false; schedule(); });
+    root.addEventListener("focusin", function(){ focusPause = true; });
+    root.addEventListener("focusout", function(e){
+      if(!root.contains(e.relatedTarget)){ focusPause = false; schedule(); }
+    });
+    document.addEventListener("visibilitychange", schedule);
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ inView = en.isIntersecting; });
+        schedule();
+      }, {threshold: 0.3}).observe(root);
+    } else {
+      inView = true;
+    }
+
+    /* Drag + swipe */
+    var dragging = false, startX = 0, startOffset = 0, dragDx = 0, moved = false;
+    viewport.addEventListener("pointerdown", function(e){
+      if(e.pointerType === "mouse" && e.button !== 0) return;
+      dragging = true; moved = false; dragDx = 0;
+      startX = e.clientX;
+      startOffset = offsetFor(index);
+      dragPause = true;
+      viewport.classList.add("dragging");
+      track.classList.add("dragging");
+      try{ viewport.setPointerCapture(e.pointerId); }catch(err){}
+    });
+    viewport.addEventListener("pointermove", function(e){
+      if(!dragging) return;
+      dragDx = e.clientX - startX;
+      if(Math.abs(dragDx) > 6) moved = true;
+      if(moved){
+        track.style.transform = "translate3d(" + (-(startOffset - dragDx)) + "px,0,0)";
+      }
+    });
+    function endDrag(){
+      if(!dragging) return;
+      dragging = false;
+      dragPause = false;
+      viewport.classList.remove("dragging");
+      track.classList.remove("dragging");
+      if(moved && dragDx <= -56) next(true);
+      else if(moved && dragDx >= 56) prev(true);
+      else { render(true); resumeAt = Date.now() + 5000; schedule(); }
+      dragDx = 0;
+    }
+    viewport.addEventListener("pointerup", endDrag);
+    viewport.addEventListener("pointercancel", endDrag);
+    viewport.addEventListener("click", function(e){
+      if(moved){ e.preventDefault(); e.stopPropagation(); moved = false; }
+    }, true);
+    viewport.addEventListener("dragstart", function(e){ e.preventDefault(); });
+
+    var resizeTimer = null;
+    window.addEventListener("resize", function(){
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function(){ render(false); }, 80);
+    });
+    window.addEventListener("hashchange", function(){
+      setTimeout(function(){ render(false); schedule(); }, 60);
+    });
+    window.addEventListener("load", function(){ render(false); });
+
+    render(false);
+    schedule();
+  });
 })();
 </script>
 </body>
